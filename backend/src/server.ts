@@ -1,0 +1,38 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import { pool } from './db/pool.js';
+
+const app = express();
+const PORTA = Number(process.env.PORT) || 3000;
+
+// Só o site do próprio sistema pode chamar a API
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }));
+
+// Permite receber dados em JSON no corpo das requisições
+app.use(express.json());
+
+// A API está de pé?
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', mensagem: 'API do Império do Corte funcionando!' });
+});
+
+// A API consegue conversar com o banco?
+app.get('/api/health/banco', async (_req, res) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT current_database() AS banco,
+             now()              AS horario_banco,
+             CURRENT_DATE       AS hoje,
+             (SELECT count(*)::int FROM barbearias) AS barbearias
+    `);
+    res.json({ status: 'ok', ...rows[0] });
+  } catch (erro) {
+    console.error('Erro ao conectar ao banco:', erro);
+    res.status(503).json({ status: 'erro', mensagem: 'Banco de dados indisponível' });
+  }
+});
+
+app.listen(PORTA, () => {
+  console.log(`API rodando em http://localhost:${PORTA}`);
+});
