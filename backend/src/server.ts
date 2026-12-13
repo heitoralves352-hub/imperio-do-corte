@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { pool } from './db/pool.js';
 import { authRouter } from './routes/auth.js';
+import { servicosRouter } from './routes/servicos.js';
 import { ErroHttp, tratarErros } from './middleware/erros.js';
 
 const app = express();
@@ -37,6 +38,7 @@ app.get('/api/health/banco', async (_req, res) => {
 
 // Rotas do sistema
 app.use('/api/auth', authRouter);
+app.use('/api/servicos', servicosRouter);
 
 // Endereço que não existe
 app.use((_req, _res) => {

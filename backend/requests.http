@@ -51,3 +51,78 @@ Authorization: Bearer {{login.response.body.token}}
 
 ### 5. Rota protegida SEM token (esperado: 401)
 GET {{api}}/auth/eu
+
+
+
+### ---------------------------------------------------------------------
+### SERVIÇOS (rode o teste 1 do LOGIN antes)
+### ---------------------------------------------------------------------
+
+### Listar todos
+GET {{api}}/servicos
+Authorization: Bearer {{login.response.body.token}}
+
+### Listar só os ativos
+GET {{api}}/servicos?ativos=sim
+Authorization: Bearer {{login.response.body.token}}
+
+### Criar (esperado: 201). Repare no preço com vírgula
+POST {{api}}/servicos
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Pezinho",
+  "preco": "15,50"
+}
+
+### Criar com nome repetido (esperado: 409)
+POST {{api}}/servicos
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Cabelo",
+  "preco": 30
+}
+
+### Preço negativo (esperado: 400)
+POST {{api}}/servicos
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "preco": -5
+}
+
+### Editar o preço do Cabelo (id 1) para 40
+PUT {{api}}/servicos/1
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Cabelo",
+  "preco": 40
+}
+
+### Desativar a Sobrancelha (id 3)
+PUT {{api}}/servicos/3
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Sobrancelha",
+  "preco": 10,
+  "ativo": false
+}
+
+### Serviço que não é desta barbearia (id 4 = Cabelo da Barbearia Teste). Esperado: 404
+PUT {{api}}/servicos/4
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "nome": "Invadido",
+  "preco": 1
+}

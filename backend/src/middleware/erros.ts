@@ -8,11 +8,34 @@ export class ErroHttp extends Error {
   }
 }
 
+// Quando o BANCO recusa um dado (uma regra do 01_criacao_tabelas.sql),
+// ele informa o nome da regra. Aqui cada regra vira uma mensagem amigável.
+const MENSAGENS_DO_BANCO: Record<string, [number, string]> = {
+  servicos_nome_unico:             [409, 'Já existe um serviço com esse nome.'],
+  servicos_nome_preenchido:        [400, 'Informe o nome do serviço.'],
+  servicos_preco_positivo:         [400, 'O preço não pode ser negativo.'],
+  agendamentos_horario_unico:      [409, 'Já existe um cliente marcado nesse horário.'],
+  agendamentos_hora_cheia:         [400, 'Os horários são sempre em hora cheia (9:00, 10:00...).'],
+  agendamentos_cliente_preenchido: [400, 'Informe o nome do cliente.'],
+  agendamentos_pagamento_valido:   [400, 'Forma de pagamento inválida.'],
+  agendamentos_status_pagamento:   [400, 'Para concluir o atendimento, informe a forma de pagamento.'],
+  agserv_preco_positivo:           [400, 'O valor cobrado não pode ser negativo.'],
+  agserv_servico:                  [400, 'Serviço inválido.'],
+};
+
 // Último "middleware" da API: recebe QUALQUER erro das rotas e responde em JSON.
 // No Express 5, erros dentro de funções async chegam aqui sozinhos.
 export function tratarErros(erro: unknown, _req: Request, res: Response, _next: NextFunction) {
   if (erro instanceof ErroHttp) {
     res.status(erro.status).json({ erro: erro.message });
+    return;
+  }
+
+  // Uma regra do banco foi quebrada?
+  const restricao = (erro as { constraint?: string } | null)?.constraint;
+  if (restricao && MENSAGENS_DO_BANCO[restricao]) {
+    const [status, mensagem] = MENSAGENS_DO_BANCO[restricao];
+    res.status(status).json({ erro: mensagem });
     return;
   }
 
