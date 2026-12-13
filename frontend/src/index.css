@@ -1,0 +1,104 @@
+/* =====================================================================
+   Império do Corte - tema (as mesmas cores do design)
+   ===================================================================== */
+:root {
+  --fundo: #121214;
+  --superficie: #1c1c21;
+  --borda: #33333a;
+  --borda-suave: #26262c;
+  --texto: #f2ebdd;
+  --texto-suave: #a8a196;
+  --dourado: #c9a227;
+  --dourado-claro: #e2c15a;
+  --dourado-fundo: #2a2415;
+  --sucesso: #7fcb9b;
+  --erro: #f08a8a;
+
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--dourado); }
+:focus-visible { outline: 2px solid var(--dourado); outline-offset: 2px; }
+
+.texto-suave { color: var(--texto-suave); }
+.mensagem-erro {
+  margin: 0; padding: 12px 14px; border-radius: 10px;
+  background: #3a1c1c; color: var(--erro); font-size: 14px;
+}
+.tela-carregando {
+  min-height: 100vh; display: grid; place-items: center; color: var(--texto-suave);
+}
+
+/* ---------- Botões e campos ---------- */
+.botao-principal {
+  height: 54px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--dourado); color: var(--fundo); font-size: 17px; font-weight: 700;
+}
+.botao-principal:hover { background: var(--dourado-claro); }
+.botao-principal:disabled { opacity: 0.6; cursor: wait; }
+
+.campo { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; }
+.campo input {
+  height: 52px; padding: 0 16px; border-radius: 12px; font-size: 16px; font-weight: 400;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.campo input::placeholder { color: #8a8478; }
+
+/* ---------- Login ---------- */
+.login {
+  min-height: 100vh; max-width: 420px; margin: 0 auto; padding: 40px 28px;
+  display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 16px;
+}
+.login-logo { margin: 0 auto 24px; }
+.login-logo img { display: block; width: 260px; max-width: 70vw; height: auto; }
+.login-form { display: flex; flex-direction: column; gap: 18px; }
+.login-rodape { margin: 24px 0 0; text-align: center; color: var(--texto-suave); font-size: 13px; }
+
+/* ---------- Moldura das telas internas ---------- */
+.layout { min-height: 100vh; }
+.conteudo { padding: 20px 16px 110px; max-width: 760px; margin: 0 auto; }
+
+/* Celular: menu fixo embaixo */
+.menu {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+  background: #17171b; border-top: 1px solid var(--borda-suave);
+}
+.menu-marca { display: none; }
+.menu-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 52px; border: 0; background: none; cursor: pointer;
+  color: var(--texto-suave); text-decoration: none; font-size: 12px; font-weight: 500;
+}
+.menu-item.active { color: var(--dourado); font-weight: 600; }
+.menu-item:hover { color: var(--texto); }
+
+/* Computador: menu na lateral */
+@media (min-width: 900px) {
+  .layout { display: flex; }
+  .menu {
+    position: sticky; top: 0; height: 100vh; width: 220px; flex-shrink: 0;
+    display: flex; flex-direction: column; gap: 4px; padding: 24px 12px;
+    border-top: 0; border-right: 1px solid var(--borda-suave);
+  }
+  .menu-marca {
+    display: block; padding: 0 12px 20px; color: var(--dourado);
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 14px;
+  }
+  .menu-item { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 12px; border-radius: 10px; font-size: 15px; }
+  .menu-item.active { background: var(--dourado-fundo); }
+  .menu-sair { margin-top: auto; }
+  .conteudo { flex: 1; padding: 32px; }
+}
+
+/* ---------- Páginas ---------- */
+.pagina { display: flex; flex-direction: column; gap: 12px; }
+.pagina-titulo { margin: 0; font-size: 24px; }
