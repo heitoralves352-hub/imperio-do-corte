@@ -21,6 +21,7 @@ const MENSAGENS_DO_BANCO: Record<string, [number, string]> = {
   agendamentos_status_pagamento:   [400, 'Para concluir o atendimento, informe a forma de pagamento.'],
   agserv_preco_positivo:           [400, 'O valor cobrado não pode ser negativo.'],
   agserv_servico:                  [400, 'Serviço inválido.'],
+  barbearias_faixa_horario:        [400, 'O horário de início precisa ser antes do horário de fim.'],
 };
 
 // Último "middleware" da API: recebe QUALQUER erro das rotas e responde em JSON.

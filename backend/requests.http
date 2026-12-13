@@ -126,3 +126,140 @@ Content-Type: application/json
   "nome": "Invadido",
   "preco": 1
 }
+
+
+
+
+### ---------------------------------------------------------------------
+### AGENDAMENTOS (rode o teste 1 do LOGIN antes)
+### Troque as datas abaixo pela data de HOJE (formato AAAA-MM-DD)
+### ---------------------------------------------------------------------
+@hoje = 2026-12-13
+
+### Agenda do dia
+GET {{api}}/agendamentos?inicio={{hoje}}
+Authorization: Bearer {{login.response.body.token}}
+
+### Agenda de um período (ex.: a semana)
+GET {{api}}/agendamentos?inicio=2026-12-07&fim=2026-12-13
+Authorization: Bearer {{login.response.body.token}}
+
+### Agendar (guarda a resposta como "novo")
+# @name novo
+POST {{api}}/agendamentos
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "data": "{{hoje}}",
+  "hora": "11:00",
+  "clienteNome": "Bruno",
+  "servicoIds": [1, 2],
+  "observacao": "Primeira vez na barbearia"
+}
+
+### Agendar no MESMO horário (esperado: 409)
+POST {{api}}/agendamentos
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "data": "{{hoje}}",
+  "hora": "11:00",
+  "clienteNome": "Outro cliente"
+}
+
+### Horário quebrado (esperado: 400)
+POST {{api}}/agendamentos
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "data": "{{hoje}}",
+  "hora": "11:30",
+  "clienteNome": "Fulano"
+}
+
+### Editar o agendamento criado (muda para 12:00 e só Cabelo)
+PUT {{api}}/agendamentos/{{novo.response.body.id}}
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "data": "{{hoje}}",
+  "hora": "12:00",
+  "clienteNome": "Bruno",
+  "servicoIds": [1]
+}
+
+### Concluir SEM forma de pagamento (esperado: 400)
+POST {{api}}/agendamentos/{{novo.response.body.id}}/concluir
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "servicos": [ { "servicoId": 1, "precoCobrado": 35 } ]
+}
+
+### Concluir (com desconto no Cabelo e uma Barba a mais)
+POST {{api}}/agendamentos/{{novo.response.body.id}}/concluir
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "formaPagamento": "PIX",
+  "servicos": [
+    { "servicoId": 1, "precoCobrado": "30,00" },
+    { "servicoId": 2, "precoCobrado": 25 }
+  ]
+}
+
+### Desmarcar um CONCLUÍDO (esperado: 409)
+DELETE {{api}}/agendamentos/{{novo.response.body.id}}
+Authorization: Bearer {{login.response.body.token}}
+
+### Desmarcar um agendado: o Pedro, de hoje, tem id 6 nos dados de exemplo (esperado: 204)
+DELETE {{api}}/agendamentos/6
+Authorization: Bearer {{login.response.body.token}}
+
+### Agendamento de OUTRA barbearia: id 9 é da Barbearia Teste (esperado: 404)
+GET {{api}}/agendamentos/9
+Authorization: Bearer {{login.response.body.token}}
+
+
+### ---------------------------------------------------------------------
+### FINANÇAS
+### ---------------------------------------------------------------------
+
+### Finanças do período
+GET {{api}}/financas?inicio=2026-12-01&fim={{hoje}}
+Authorization: Bearer {{login.response.body.token}}
+
+
+### ---------------------------------------------------------------------
+### BARBEARIA (configurações)
+### ---------------------------------------------------------------------
+
+### Dados da barbearia
+GET {{api}}/barbearia
+Authorization: Bearer {{login.response.body.token}}
+
+### Mudar o horário da agenda (início depois do fim: esperado 400)
+PUT {{api}}/barbearia/horario
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "horaInicio": 20,
+  "horaFim": 8
+}
+
+### Mudar o horário da agenda para 7h às 22h (o padrão)
+PUT {{api}}/barbearia/horario
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "horaInicio": 7,
+  "horaFim": 22
+}

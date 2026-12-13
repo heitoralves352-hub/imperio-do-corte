@@ -5,6 +5,9 @@ import { pool } from './db/pool.js';
 import { authRouter } from './routes/auth.js';
 import { servicosRouter } from './routes/servicos.js';
 import { ErroHttp, tratarErros } from './middleware/erros.js';
+import { agendamentosRouter } from './routes/agendamentos.js';
+import { financasRouter } from './routes/financas.js';
+import { barbeariaRouter } from './routes/barbearia.js';
 
 const app = express();
 const PORTA = Number(process.env.PORT) || 3000;
@@ -39,6 +42,9 @@ app.get('/api/health/banco', async (_req, res) => {
 // Rotas do sistema
 app.use('/api/auth', authRouter);
 app.use('/api/servicos', servicosRouter);
+app.use('/api/agendamentos', agendamentosRouter);
+app.use('/api/financas', financasRouter);
+app.use('/api/barbearia', barbeariaRouter);
 
 // Endereço que não existe
 app.use((_req, _res) => {
