@@ -2,6 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { pool } from './db/pool.js';
+import { authRouter } from './routes/auth.js';
+import { ErroHttp, tratarErros } from './middleware/erros.js';
 
 const app = express();
 const PORTA = Number(process.env.PORT) || 3000;
@@ -32,6 +34,17 @@ app.get('/api/health/banco', async (_req, res) => {
     res.status(503).json({ status: 'erro', mensagem: 'Banco de dados indisponível' });
   }
 });
+
+// Rotas do sistema
+app.use('/api/auth', authRouter);
+
+// Endereço que não existe
+app.use((_req, _res) => {
+  throw new ErroHttp(404, 'Rota não encontrada.');
+});
+
+// Tratamento de erros: sempre o ÚLTIMO
+app.use(tratarErros);
 
 app.listen(PORTA, () => {
   console.log(`API rodando em http://localhost:${PORTA}`);

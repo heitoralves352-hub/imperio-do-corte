@@ -1,0 +1,53 @@
+### =====================================================================
+### Testes da API do Império do Corte
+### Use a extensão "REST Client" do VS Code:
+### clique em "Send Request", que aparece em cima de cada pedido.
+### =====================================================================
+
+@api = http://localhost:3000/api
+
+### A API está de pé?
+GET {{api}}/health
+
+### A API conversa com o banco?
+GET {{api}}/health/banco
+
+
+### ---------------------------------------------------------------------
+### LOGIN
+### ---------------------------------------------------------------------
+
+### 1. Login certo (guarda a resposta com o nome "login")
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "imperio@example.com",
+  "senha": "imperio123"
+}
+
+### 2. Senha errada (esperado: 401)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "imperio@example.com",
+  "senha": "senhaerrada"
+}
+
+### 3. E-mail que não existe (esperado: 401, com a MESMA mensagem do teste 2)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ninguem@example.com",
+  "senha": "imperio123"
+}
+
+### 4. Quem está logado? (usa o token do teste 1; rode o teste 1 antes)
+GET {{api}}/auth/eu
+Authorization: Bearer {{login.response.body.token}}
+
+### 5. Rota protegida SEM token (esperado: 401)
+GET {{api}}/auth/eu

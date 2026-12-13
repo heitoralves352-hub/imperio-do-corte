@@ -1,5 +1,4 @@
-import pg from '../../node_modules/@types/pg/index.js';
-
+import pg from 'pg';
 // Endereço do banco vem do arquivo .env (nunca escrito direto no código)
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL não foi definida no arquivo .env');
