@@ -295,3 +295,53 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 .total span { color: var(--texto-suave); }
 .total strong { font-size: 26px; }
+
+
+/* =====================================================================
+   Etapa 5 - Serviços e preços
+   ===================================================================== */
+.servicos-dica { margin: -4px 0 4px; font-size: 14px; }
+.servicos-subtitulo {
+  margin: 18px 0 2px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--texto-suave); font-weight: 600;
+}
+.servicos-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+.servico-linha {
+  display: flex; align-items: center; gap: 10px; padding: 0 10px 0 0;
+  border-radius: 14px; border: 1px solid var(--borda-suave); background: var(--superficie);
+}
+.servico-dados {
+  flex: 1; min-width: 0; min-height: 60px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+}
+.servico-dados strong { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.servico-dados span { font-size: 16px; font-weight: 700; color: var(--dourado); font-variant-numeric: tabular-nums; }
+.servico-acao {
+  flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+  border: 1px solid var(--borda); background: none;
+}
+.servico-acao:hover { border-color: var(--dourado); color: var(--dourado); }
+
+.servico-linha.desativado { opacity: 0.6; }
+.servico-linha.desativado .servico-dados { cursor: default; }
+.servico-linha.desativado .servico-dados span { color: var(--texto-suave); }
+
+/* Linha aberta para editar */
+.servico-linha.editando { padding: 12px; border-color: var(--dourado); }
+.servico-form { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.servico-campos { display: flex; gap: 10px; }
+.servico-campos > input {
+  flex: 1; min-width: 0; height: 48px; padding: 0 14px; border-radius: 12px; font-size: 16px;
+  border: 1px solid var(--borda); background: var(--fundo);
+}
+.servico-campos .servico-valor { height: 48px; width: 120px; flex-shrink: 0; }
+.servico-botoes { display: flex; gap: 8px; }
+.servico-botoes .botao-perigo-texto { width: auto; margin-right: auto; padding: 0 14px; }
+.servico-botoes .botao-concluir, .servico-botoes .botao-secundario { height: 48px; padding: 0 14px; }
+
+/* Adicionar */
+.servico-novo { display: flex; flex-direction: column; gap: 12px; }
+.servico-novo .servico-campos > input { background: var(--superficie); }
+.servico-novo .servico-valor { background: var(--superficie); }

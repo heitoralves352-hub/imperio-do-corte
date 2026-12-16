@@ -7,6 +7,7 @@ import { EmBreve } from './pages/EmBreve';
 import { Agenda } from './pages/Agenda';
 import { AgendamentoForm } from './pages/AgendamentoForm';
 import { Concluir } from './pages/Concluir';
+import { Servicos } from './pages/Servicos';
 
 export default function App() {
   return (
@@ -26,7 +27,7 @@ export default function App() {
               <Route path="/" element={<Agenda />} />
               <Route path="/semana" element={<EmBreve titulo="Semana" etapa="etapa 6" />} />
               <Route path="/financas" element={<EmBreve titulo="Finanças" etapa="etapa 7" />} />
-              <Route path="/servicos" element={<EmBreve titulo="Serviços e preços" etapa="etapa 5" />} />
+              <Route path="/servicos" element={<Servicos />} />
             </Route>
           </Route>
 
