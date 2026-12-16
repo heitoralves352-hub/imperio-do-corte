@@ -20,3 +20,32 @@ export interface RespostaLogin {
   usuario: Usuario;
   barbearia: Barbearia;
 }
+
+export interface Servico {
+  id: number;
+  nome: string;
+  preco: number;
+  ativo: boolean;
+}
+
+export type StatusAgendamento = 'AGENDADO' | 'CONCLUIDO';
+export type FormaPagamento = 'DINHEIRO' | 'PIX' | 'DEBITO' | 'CREDITO';
+
+export interface ServicoDoAgendamento {
+  servicoId: number;
+  nome: string;
+  precoCobrado: number;
+}
+
+export interface Agendamento {
+  id: number;
+  data: string;   // "2026-12-15"
+  hora: string;   // "14:00"
+  clienteNome: string;
+  status: StatusAgendamento;
+  formaPagamento: FormaPagamento | null;
+  observacao: string | null;
+  concluidoEm: string | null;
+  servicos: ServicoDoAgendamento[];
+  valorTotal: number;
+}

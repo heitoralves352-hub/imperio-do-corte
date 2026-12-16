@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import logo from '../assets/logo-imperio.png';
+import { IconeOlho, IconeOlhoFechado } from '../components/Icones';
 
 export function Login() {
   const { sessao, entrar } = useAuth();
@@ -9,6 +10,7 @@ export function Login() {
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
   // Já está logado? Vai direto para a agenda
   if (sessao) return <Navigate to="/" replace />;
@@ -28,11 +30,15 @@ export function Login() {
 
   return (
     <div className="login">
-      <h1 className="login-logo">
-        <img src={logo} alt="Império do Corte" />
-      </h1>
+      {/* Parte de cima: logo sobre o fundo (ou sobre a foto da barbearia) */}
+      <div className="login-topo">
+        <h1 className="login-logo">
+          <img src={logo} alt="Império do Corte" />
+        </h1>
+      </div>
 
-      <form className="login-form" onSubmit={enviar}>
+      {/* Quadrado com e-mail e senha */}
+      <form className="login-cartao" onSubmit={enviar}>
         <label className="campo">
           <span>E-mail</span>
           <input
@@ -45,16 +51,27 @@ export function Login() {
             required
           />
         </label>
+
         <label className="campo">
           <span>Senha</span>
-          <input
-            type="password"
-            autoComplete="current-password"
-            placeholder="Sua senha"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            required
-          />
+          <div className="campo-senha">
+            <input
+              type={mostrarSenha ? 'text' : 'password'}
+              autoComplete="current-password"
+              placeholder="Sua senha"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              required
+            />
+            <button
+              type="button"
+              className="botao-olho"
+              onClick={() => setMostrarSenha(!mostrarSenha)}
+              aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+            >
+              {mostrarSenha ? <IconeOlhoFechado /> : <IconeOlho />}
+            </button>
+          </div>
         </label>
 
         {erro && <p className="mensagem-erro" role="alert">{erro}</p>}

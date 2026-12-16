@@ -53,17 +53,45 @@ a { color: var(--dourado); }
 
 /* ---------- Login ---------- */
 .login {
-  min-height: 100vh; max-width: 420px; margin: 0 auto; padding: 40px 28px;
-  display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 16px;
+  min-height: 100vh; max-width: 480px; margin: 0 auto;
+  display: flex; flex-direction: column;
 }
-.login-logo { margin: 0 auto 24px; }
-.login-logo img { display: block; width: 260px; max-width: 70vw; height: auto; }
-.login-form { display: flex; flex-direction: column; gap: 18px; }
-.login-rodape { margin: 24px 0 0; text-align: center; color: var(--texto-suave); font-size: 13px; }
 
-/* ---------- Moldura das telas internas ---------- */
-.layout { min-height: 100vh; }
-.conteudo { padding: 20px 16px 110px; max-width: 760px; margin: 0 auto; }
+/* Parte de cima com a logo.
+   Para usar uma foto da barbearia, coloque o arquivo em public/fundo-login.jpg
+   e troque a linha "background" abaixo por:
+   background: linear-gradient(180deg, rgba(18,18,20,.35), rgba(18,18,20,.6) 55%, var(--fundo)),
+               url('/fundo-login.jpg') center / cover; */
+.login-topo {
+  min-height: 44vh; padding: 40px 24px 24px;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 45%, var(--dourado-fundo), var(--fundo) 65%);
+}
+.login-logo { margin: 0; }
+.login-logo img {
+  display: block; width: 250px; max-width: 68vw; height: auto;
+  mix-blend-mode: lighten; /* some com o fundo escuro da imagem da logo */
+}
+
+/* Quadrado com e-mail e senha */
+.login-cartao {
+  margin: 8px 20px 0; padding: 22px 18px;
+  display: flex; flex-direction: column; gap: 16px;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px;
+}
+.login-cartao .campo input { background: var(--fundo); }
+
+/* Campo de senha com o botão do olho dentro */
+.campo-senha { position: relative; }
+.campo-senha input { width: 100%; padding-right: 52px; }
+.botao-olho {
+  position: absolute; top: 0; right: 0; width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border: 0; background: none; cursor: pointer; color: var(--texto-suave);
+}
+.botao-olho:hover { color: var(--texto); }
+
+.login-rodape { margin: auto 0 0; padding: 28px 0 24px; text-align: center; color: var(--texto-suave); font-size: 13px; }
 
 /* Celular: menu fixo embaixo */
 .menu {
@@ -102,3 +130,168 @@ a { color: var(--dourado); }
 /* ---------- Páginas ---------- */
 .pagina { display: flex; flex-direction: column; gap: 12px; }
 .pagina-titulo { margin: 0; font-size: 24px; }
+
+/* =====================================================================
+   Etapa 4 - Agenda
+   ===================================================================== */
+
+/* ---------- Botões extras ---------- */
+.botao-icone {
+  width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center;
+  border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie);
+  color: var(--texto); cursor: pointer; text-decoration: none;
+}
+.botao-icone:hover { border-color: var(--dourado); color: var(--dourado); }
+.botao-secundario {
+  height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer; font-weight: 600;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.botao-perigo {
+  height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer; font-weight: 700;
+  border: 0; background: #b84444; color: #fff;
+}
+.botao-perigo-texto {
+  height: 48px; width: 100%; border-radius: 12px; cursor: pointer; font-weight: 600;
+  border: 1px solid #5a2a2a; background: none; color: var(--erro);
+}
+.selo {
+  flex-shrink: 0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--dourado-fundo); color: var(--dourado-claro);
+}
+
+/* ---------- Agenda do dia ---------- */
+.agenda-dia { display: flex; align-items: center; gap: 10px; }
+.agenda-dia-texto { flex: 1; text-align: center; min-width: 0; }
+.agenda-dia-texto h1 { margin: 0; font-size: 19px; }
+.agenda-dia-texto p { margin: 2px 0 0; font-size: 13px; color: var(--texto-suave); }
+.botao-hoje {
+  align-self: center; height: 34px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--dourado); background: none; color: var(--dourado); font-weight: 600; font-size: 13px;
+}
+
+.agenda-lista { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.agenda-lista.carregando { opacity: 0.5; pointer-events: none; }
+
+.horario {
+  display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 14px;
+  border-radius: 14px; border: 1px solid var(--borda-suave); background: var(--superficie);
+  color: var(--texto); text-decoration: none;
+}
+.horario-hora { width: 48px; flex-shrink: 0; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.horario-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.horario-info strong { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.horario-info small { font-size: 13px; color: var(--texto-suave); display: flex; align-items: center; gap: 6px; }
+.horario-obs { display: inline-flex; color: var(--dourado); }
+
+/* Livre: discreto, toca para agendar */
+.horario-livre { background: none; border-style: dashed; color: var(--texto-suave); }
+.horario-livre .horario-hora { color: var(--texto-suave); font-weight: 600; }
+.horario-acao { display: flex; align-items: center; gap: 4px; color: var(--dourado); font-size: 13px; font-weight: 600; }
+.horario-acao svg { width: 16px; height: 16px; }
+.horario-livre:hover { border-color: var(--dourado); }
+
+/* Agendado: o nome toca para editar; botão Concluir quando o horário já começou */
+.horario-agendado { padding: 0 14px 0 0; }
+.horario-link {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; align-self: stretch;
+  padding: 10px 0 10px 14px; color: inherit; text-decoration: none;
+}
+.horario-agendado.em-andamento { border-color: var(--dourado); background: var(--dourado-fundo); }
+.botao-concluir {
+  flex-shrink: 0; height: 38px; padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--dourado); color: var(--fundo); font-weight: 700; font-size: 14px;
+}
+.botao-concluir:hover { background: var(--dourado-claro); }
+
+/* Concluído: valor e forma de pagamento */
+.horario-concluido { opacity: 0.85; }
+.horario-valor { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-weight: 700; font-size: 15px; }
+.horario-valor small { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--sucesso); }
+.horario-valor svg { width: 14px; height: 14px; }
+
+
+
+/* ---------- Telas de formulário (agendar, concluir) ---------- */
+.tela-form {
+  max-width: 560px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 14px;
+}
+.tela-form-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.tela-form-topo h1 { margin: 0; font-size: 20px; }
+
+.form { display: flex; flex-direction: column; gap: 18px; }
+.form-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-dica { margin: -6px 0 0; font-size: 13px; font-weight: 400; color: var(--texto-suave); }
+.campo em { font-style: normal; font-weight: 400; color: var(--texto-suave); }
+fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.campo select, .campo textarea {
+  border-radius: 12px; font-size: 16px; font-weight: 400;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.campo select { height: 52px; padding: 0 12px; }
+.campo input[type="date"] { width: 100%; min-width: 0; }
+.campo textarea { padding: 14px 16px; resize: vertical; }
+.campo textarea::placeholder { color: #8a8478; }
+
+/* Serviços como botões que ligam e desligam */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  height: 42px; padding: 0 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.chip small { font-weight: 400; color: var(--texto-suave); margin-left: 4px; }
+.chip.marcado { border-color: var(--dourado); background: var(--dourado-fundo); color: var(--dourado-claro); }
+.chip:disabled { opacity: 0.5; cursor: default; }
+
+/* Desmarcar */
+.desmarcar { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--borda-suave); }
+.desmarcar p { margin: 0 0 12px; }
+.desmarcar-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+
+/* ---------- Concluir atendimento ---------- */
+.cartao-cliente {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border-radius: 14px; border: 1px solid var(--borda); background: var(--superficie);
+}
+.cartao-cliente strong { display: block; font-size: 17px; }
+.cartao-cliente small { color: var(--texto-suave); font-size: 13px; }
+.rotulo-secao { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-suave); }
+
+.lista-servicos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lista-servicos li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 8px 6px 14px; border-radius: 12px; border: 1px solid var(--borda-suave); background: var(--superficie);
+}
+.lista-servicos li.marcado { border-color: var(--dourado); }
+.servico-check { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 600; }
+.servico-check input { position: absolute; opacity: 0; pointer-events: none; }
+.caixa {
+  width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center;
+  border-radius: 7px; border: 2px solid var(--borda); color: transparent;
+}
+.caixa svg { width: 16px; height: 16px; stroke-width: 3; }
+.servico-check input:checked + .caixa { background: var(--dourado); border-color: var(--dourado); color: var(--fundo); }
+.servico-check input:focus-visible + .caixa { outline: 2px solid var(--dourado); outline-offset: 2px; }
+.servico-valor {
+  display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 10px; width: 132px;
+  border-radius: 10px; border: 1px solid var(--borda); background: var(--fundo); font-size: 14px; color: var(--texto-suave);
+}
+.servico-valor input { width: 100%; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; text-align: right; color: var(--texto); }
+.servico-valor input:disabled { color: var(--texto-suave); }
+
+.pagamentos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pagamento {
+  height: 52px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.pagamento svg { width: 18px; height: 18px; }
+.pagamento.marcado { border-color: var(--dourado); background: var(--dourado-fundo); color: var(--dourado-claro); }
+
+.total {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding-top: 14px; border-top: 1px solid var(--borda-suave);
+}
+.total span { color: var(--texto-suave); }
+.total strong { font-size: 26px; }

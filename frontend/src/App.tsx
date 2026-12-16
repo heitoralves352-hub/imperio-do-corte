@@ -4,6 +4,9 @@ import { RotaProtegida } from './auth/RotaProtegida';
 import { Layout } from './components/Layout';
 import { Login } from './pages/Login';
 import { EmBreve } from './pages/EmBreve';
+import { Agenda } from './pages/Agenda';
+import { AgendamentoForm } from './pages/AgendamentoForm';
+import { Concluir } from './pages/Concluir';
 
 export default function App() {
   return (
@@ -15,8 +18,12 @@ export default function App() {
 
           {/* Rotas privadas: só com login, e com o menu */}
           <Route element={<RotaProtegida />}>
+          {/* Telas de formulário: tela cheia, sem o menu, com seta para voltar */}
+            <Route path="/agendamento/novo" element={<AgendamentoForm />} />
+            <Route path="/agendamento/:id" element={<AgendamentoForm key="editar" />} />
+            <Route path="/agendamento/:id/concluir" element={<Concluir />} />
             <Route element={<Layout />}>
-              <Route path="/" element={<EmBreve titulo="Agenda do dia" etapa="etapa 4" />} />
+              <Route path="/" element={<Agenda />} />
               <Route path="/semana" element={<EmBreve titulo="Semana" etapa="etapa 6" />} />
               <Route path="/financas" element={<EmBreve titulo="Finanças" etapa="etapa 7" />} />
               <Route path="/servicos" element={<EmBreve titulo="Serviços e preços" etapa="etapa 5" />} />
