@@ -46,3 +46,6 @@ export const IconeCoroa = () => (
 export const IconeNota = () => (
   <svg {...base} width={14} height={14}><path d="M4 4h16v12H8l-4 4V4z" /></svg>
 );
+export const IconeImpressora = () => (
+  <svg {...base}><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" /></svg>
+);

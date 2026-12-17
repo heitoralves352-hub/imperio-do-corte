@@ -109,6 +109,10 @@ a { color: var(--dourado); }
 .menu-item.active { color: var(--dourado); font-weight: 600; }
 .menu-item:hover { color: var(--texto); }
 
+/* ---------- Moldura das telas internas ---------- */
+.layout { min-height: 100vh; }
+.conteudo { padding: 20px 16px 110px; max-width: 760px; margin: 0 auto; }
+
 /* Computador: menu na lateral */
 @media (min-width: 900px) {
   .layout { display: flex; }
@@ -345,3 +349,75 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 .servico-novo { display: flex; flex-direction: column; gap: 12px; }
 .servico-novo .servico-campos > input { background: var(--superficie); }
 .servico-novo .servico-valor { background: var(--superficie); }
+
+/* =====================================================================
+   Etapa 6 - Semana e impressão
+   ===================================================================== */
+
+/* ---------- Na tela ---------- */
+.semana-tela { display: flex; flex-direction: column; gap: 14px; }
+.semana-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.botao-imprimir {
+  display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--dourado); background: none; color: var(--dourado); font-weight: 600; font-size: 14px;
+}
+.botao-imprimir svg { width: 18px; height: 18px; }
+.botao-imprimir:hover { background: var(--dourado-fundo); }
+.agenda-dia-texto h2 { margin: 0; font-size: 19px; }
+
+.semana-dias { display: flex; flex-direction: column; gap: 10px; }
+.semana-dias.carregando { opacity: 0.5; pointer-events: none; }
+.semana-dia { border-radius: 14px; border: 1px solid var(--borda-suave); background: var(--superficie); overflow: hidden; }
+.semana-dia.hoje { border-color: var(--dourado); }
+.semana-dia-titulo {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; color: var(--texto); text-decoration: none;
+}
+.semana-dia-titulo strong { font-size: 15px; }
+.semana-dia-titulo span { font-size: 13px; color: var(--texto-suave); }
+.semana-dia.hoje .semana-dia-titulo strong { color: var(--dourado); }
+.semana-dia ul { list-style: none; margin: 0; padding: 0 14px 6px; }
+.semana-dia li {
+  display: flex; align-items: center; gap: 12px; padding: 9px 0;
+  border-top: 1px solid var(--borda-suave); font-size: 14px;
+}
+.semana-hora { width: 44px; flex-shrink: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.semana-cliente { flex: 1; min-width: 0; display: flex; flex-direction: column; font-weight: 600; }
+.semana-cliente small { font-weight: 400; font-size: 12px; color: var(--texto-suave); }
+.semana-dia li.concluido { color: var(--texto-suave); }
+.semana-ok { font-size: 12px; font-weight: 600; color: var(--sucesso); }
+
+/* No computador, os dias ficam em duas colunas */
+@media (min-width: 900px) {
+  .semana-dias { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+/* A folha de impressão não aparece na tela */
+.folha-impressao { display: none; }
+
+/* ---------- Na impressão / PDF ---------- */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+
+  /* Papel branco e letra preta, e esconde tudo o que é da tela */
+  :root, html, body { color-scheme: light; background: #fff !important; color: #000 !important; }
+  .menu, .semana-tela { display: none !important; }
+  .layout, .conteudo { display: block; padding: 0 !important; margin: 0; max-width: none; }
+
+  .folha-impressao { display: block; font-family: Arial, Helvetica, sans-serif; color: #000; }
+  .folha-topo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4mm; }
+  .folha-topo strong { font-size: 15pt; letter-spacing: 1px; text-transform: uppercase; }
+  .folha-topo span { font-size: 11pt; }
+
+  .folha-grade { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .folha-grade th, .folha-grade td { border: 0.6pt solid #888; padding: 1mm 1.5mm; vertical-align: top; }
+  .folha-grade th { background: #eee; font-size: 9.5pt; text-align: left; }
+  .folha-grade td { height: 10.5mm; font-size: 8.5pt; overflow: hidden; }
+  .folha-grade td strong { display: block; font-size: 9pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .folha-grade td small { display: block; font-size: 7.5pt; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .folha-grade .folha-hora { width: 13mm; font-weight: 700; background: #eee; }
+  .folha-grade th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .folha-grade .folha-hora { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .folha-rodape { margin-top: 3mm; font-size: 8pt; color: #555; }
+}

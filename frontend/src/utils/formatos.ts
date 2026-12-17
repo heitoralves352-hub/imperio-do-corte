@@ -35,6 +35,26 @@ export function enderecoDaAgenda(data: string): string {
   return data === hoje() ? '/' : `/?data=${data}`;
 }
 
+// Segunda-feira da semana de uma data ("2026-12-16" -> "2026-12-14")
+export function inicioDaSemana(texto: string): string {
+  const diaDaSemana = paraDate(texto).getDay(); // 0 = domingo, 1 = segunda...
+  const voltar = diaDaSemana === 0 ? 6 : diaDaSemana - 1;
+  return somarDias(texto, -voltar);
+}
+
+// "14 a 20 de dezembro" ou "28 de dezembro a 3 de janeiro"
+export function periodoDaSemana(inicio: string): string {
+  const primeiro = paraDate(inicio);
+  const ultimo = paraDate(somarDias(inicio, 6));
+  const mes = (d: Date) => d.toLocaleDateString('pt-BR', { month: 'long' });
+  if (primeiro.getMonth() === ultimo.getMonth()) {
+    return `${primeiro.getDate()} a ${ultimo.getDate()} de ${mes(ultimo)}`;
+  }
+  return `${primeiro.getDate()} de ${mes(primeiro)} a ${ultimo.getDate()} de ${mes(ultimo)}`;
+}
+
+
+
 // "Terça, 15 de dezembro"
 export function dataPorExtenso(texto: string): string {
   const frase = paraDate(texto).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
