@@ -421,3 +421,82 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 
   .folha-rodape { margin-top: 3mm; font-size: 8pt; color: #555; }
 }
+
+
+/* =====================================================================
+   Etapa 7 - Finanças
+   ===================================================================== */
+
+/* Abas Hoje / Semana / Mês / Datas */
+.abas {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px;
+  border-radius: 14px; background: var(--superficie); border: 1px solid var(--borda-suave);
+}
+.aba {
+  height: 40px; border: 0; border-radius: 10px; cursor: pointer;
+  background: none; color: var(--texto-suave); font-weight: 600; font-size: 14px;
+}
+.aba.marcada { background: var(--dourado); color: var(--fundo); }
+
+.financas-corpo { display: flex; flex-direction: column; gap: 10px; }
+.financas-corpo.carregando { opacity: 0.5; }
+
+/* Cartão do resumo */
+.financas-resumo {
+  padding: 18px; border-radius: 16px; border: 1px solid var(--borda); background: var(--superficie);
+}
+.financas-rotulo { display: block; font-size: 13px; color: var(--texto-suave); }
+.financas-total { display: block; margin: 4px 0 14px; font-size: 34px; color: var(--dourado); font-variant-numeric: tabular-nums; }
+.financas-numeros {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  padding-top: 14px; border-top: 1px solid var(--borda-suave);
+}
+.financas-numeros strong { display: block; margin-top: 2px; font-size: 20px; }
+
+/* Listas por pagamento, serviço e dia */
+.financas-lista {
+  list-style: none; margin: 0; padding: 4px 14px; display: flex; flex-direction: column;
+  border-radius: 14px; border: 1px solid var(--borda-suave); background: var(--superficie);
+}
+.financas-lista > li { padding: 10px 0; }
+.financas-lista > li + li { border-top: 1px solid var(--borda-suave); }
+.financas-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15px; }
+.financas-linha span { font-weight: 600; }
+.financas-linha small { font-weight: 400; font-size: 13px; color: var(--texto-suave); }
+.financas-linha strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.financas-barra { height: 6px; margin-top: 8px; border-radius: 99px; background: var(--borda-suave); overflow: hidden; }
+.financas-barra div { height: 100%; border-radius: 99px; background: var(--dourado); }
+.financas-vazio { margin: 6px 0 0; text-align: center; }
+
+/* Cabeçalho e rodapé que só existem no papel */
+.financas-impressao-topo, .financas-impressao-rodape { display: none; }
+
+/* No computador: limita a largura para os números não ficarem longe demais */
+@media (min-width: 900px) {
+  .financas { max-width: 640px; }
+}
+
+/* ---------- Impressão (A4 em pé) ---------- */
+@media print {
+  /* A Semana usa a folha deitada; as Finanças usam uma página com nome próprio, em pé */
+  @page financas { size: A4 portrait; margin: 14mm; }
+
+  /* Troca as cores do tema escuro por cores de papel, só nesta tela */
+  .financas {
+    page: financas;
+    --fundo: #fff; --superficie: #fff; --texto: #000; --texto-suave: #555;
+    --borda: #bbb; --borda-suave: #ddd; --dourado: #000;
+    color: #000; font-family: Arial, Helvetica, sans-serif; max-width: none;
+  }
+  .financas-controles { display: none !important; }
+  .financas-impressao-topo {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 3mm; border-bottom: 1pt solid #000; margin-bottom: 2mm;
+  }
+  .financas-impressao-topo strong { font-size: 15pt; letter-spacing: 1px; text-transform: uppercase; }
+  .financas-impressao-topo span { font-size: 11pt; }
+  .financas-impressao-rodape { display: block; margin-top: 4mm; font-size: 8pt; color: #555; }
+  .financas-resumo, .financas-lista { break-inside: avoid; }
+  .financas-barra { border: 0.5pt solid #999; }
+  .financas-barra div { background: #555; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

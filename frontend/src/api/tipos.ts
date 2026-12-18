@@ -49,3 +49,12 @@ export interface Agendamento {
   servicos: ServicoDoAgendamento[];
   valorTotal: number;
 }
+
+// Resposta de GET /api/financas
+export interface Financas {
+  periodo: { inicio: string; fim: string };
+  resumo: { totalFaturado: number; atendimentos: number; ticketMedio: number };
+  porFormaPagamento: { formaPagamento: FormaPagamento; atendimentos: number; total: number; percentual: number }[];
+  porServico: { servico: string; vezes: number; total: number }[];
+  porDia: { data: string; atendimentos: number; total: number }[];
+}

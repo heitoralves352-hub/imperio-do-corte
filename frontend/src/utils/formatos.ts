@@ -53,6 +53,28 @@ export function periodoDaSemana(inicio: string): string {
   return `${primeiro.getDate()} de ${mes(primeiro)} a ${ultimo.getDate()} de ${mes(ultimo)}`;
 }
 
+// Primeiro e último dia do mês de uma data ("2026-12-16" -> "2026-12-01" e "2026-12-31")
+export function inicioDoMes(texto: string): string {
+  return `${texto.slice(0, 7)}-01`;
+}
+export function fimDoMes(texto: string): string {
+  const data = paraDate(inicioDoMes(texto));
+  data.setMonth(data.getMonth() + 1); // primeiro dia do mês seguinte...
+  data.setDate(0); // ...dia 0 = último dia do mês anterior
+  return paraTextoData(data);
+}
+
+// Avança ou volta meses, sempre caindo no dia 1 ("2026-12-16", -1 -> "2026-11-01")
+export function somarMeses(texto: string, meses: number): string {
+  const data = paraDate(inicioDoMes(texto));
+  data.setMonth(data.getMonth() + meses);
+  return paraTextoData(data);
+}
+
+// "dezembro de 2026"
+export function nomeDoMes(texto: string): string {
+  return paraDate(texto).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+}
 
 
 // "Terça, 15 de dezembro"
