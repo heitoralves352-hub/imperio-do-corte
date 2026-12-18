@@ -3,7 +3,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento, Servico } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
-import { Cabecalho } from '../components/cabecalho';
+import { Cabecalho } from '../components/Cabecalho';
 import { dataCurta, dataValida, enderecoDaAgenda, hoje, horaTexto, reais } from '../utils/formatos';
 
 // Uma tela para as duas situações:

@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento, FormaPagamento, Servico } from '../api/tipos';
-import { Cabecalho } from '../components/cabecalho';
+import { Cabecalho } from '../components/Cabecalho';
 import { IconeCheck } from '../components/Icones';
 import {
   FORMAS_PAGAMENTO, dataCurta, enderecoDaAgenda, hoje, lerValor, reais, valorParaCampo,
