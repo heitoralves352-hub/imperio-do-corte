@@ -13,7 +13,12 @@ import {
 //  - Na tela: uma lista por dia (fica boa no celular).
 //  - Na impressão / PDF: uma grade em folha A4 deitada, dias x horários.
 // Recebe qualquer dia da semana em "data"; a semana mostrada é a desse dia.
-export function VisaoSemana({ data, irPara }: { data: string; irPara: (novaData: string) => void }) {
+// aoCarregar: avisa a tela Agenda quando os agendamentos chegam (para o PDF)
+export function VisaoSemana({ data, irPara, aoCarregar }: {
+  data: string;
+  irPara: (novaData: string) => void;
+  aoCarregar?: (inicio: string, lista: Agendamento[]) => void;
+}) {
   const { sessao } = useAuth();
 
   const inicio = inicioDaSemana(data);
@@ -33,12 +38,16 @@ export function VisaoSemana({ data, irPara }: { data: string; irPara: (novaData:
     let ativo = true;
     api
       .get<Agendamento[]>(`/agendamentos?inicio=${inicio}&fim=${fim}`)
-      .then((lista) => ativo && setResposta({ inicio, lista, erro: '' }))
+      .then((lista) => {
+        if (!ativo) return;
+        setResposta({ inicio, lista, erro: '' });
+        aoCarregar?.(inicio, lista);
+      })
       .catch((e) => ativo && setResposta({ inicio, lista: [], erro: e.message }));
     return () => {
       ativo = false;
     };
-  }, [inicio, fim]);
+  }, [inicio, fim, aoCarregar]);
 
   // Agendamentos separados por dia: { "2026-12-14": [...], ... }
   const porDia = new Map<string, Agendamento[]>();

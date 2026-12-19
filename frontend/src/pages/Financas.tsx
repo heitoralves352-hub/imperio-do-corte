@@ -9,6 +9,7 @@ import {
   dataCurta, dataPorExtenso, dataValida, fimDoMes, hoje, inicioDaSemana, inicioDoMes, nomeDoMes,
   nomePagamento, periodoDaSemana, reais, somarDias, somarMeses,
 } from '../utils/formatos';
+import { compartilharOuBaixar, ehCelular, pdfDasFinancas, prepararPdf } from '../utils/pdf';
 
 type TipoPeriodo = 'hoje' | 'semana' | 'mes' | 'datas';
 
@@ -113,6 +114,35 @@ export function Financas() {
   const resumo = dados?.resumo;
   const semAtendimentos = !!dados && dados.resumo.atendimentos === 0;
 
+  // ---------- 5. Imprimir: PDF no celular, impressão no computador ----------
+  const [celular] = useState(ehCelular);
+  const [gerando, setGerando] = useState(false);
+  useEffect(prepararPdf, []); // já deixa a biblioteca de PDF pronta no celular
+
+  async function imprimir() {
+    if (!celular) {
+      window.print();
+      return;
+    }
+    if (!dados) return;
+    setGerando(true);
+    try {
+      const arquivo = await pdfDasFinancas({
+        nomeBarbearia: sessao?.barbearia.nome ?? '',
+        titulo,
+        rotuloTotal,
+        nomeArquivo:
+          tipo === 'mes' ? `financas-${inicio.slice(0, 7)}`
+          : inicio === fim ? `financas-${inicio}`
+          : `financas-${inicio}-a-${fim}`,
+        dados,
+      });
+      await compartilharOuBaixar(arquivo, `Finanças · ${titulo}`);
+    } finally {
+      setGerando(false);
+    }
+  }
+
   return (
     <section className="pagina financas">
       {/* Cabeçalho que só aparece no papel */}
@@ -124,8 +154,8 @@ export function Financas() {
       <BarraTopo
         titulo="Finanças"
         acoes={
-          <button type="button" className="botao-imprimir" onClick={() => window.print()} disabled={!dados}>
-            <IconeImpressora /> Imprimir
+          <button type="button" className="botao-imprimir" onClick={imprimir} disabled={!dados || gerando}>
+            <IconeImpressora /> {gerando ? 'Gerando…' : celular ? 'PDF' : 'Imprimir'}
           </button>
         }
       />
