@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
+import { Esqueleto, EsqueletoTexto } from './Esqueleto';
 import { IconeAvancar, IconeVoltar } from './Icones';
 import {
   dataCurta, dataPorExtenso, enderecoDaAgenda, hoje, horaTexto, inicioDaSemana,
@@ -68,7 +69,7 @@ export function VisaoSemana({ data, irPara, aoCarregar }: {
             <h2>{periodoDaSemana(inicio)}</h2>
             <p>
               {ehEstaSemana ? 'Esta semana · ' : ''}
-              {carregando ? 'Carregando…' : `${agendamentos.length} atendimento${agendamentos.length === 1 ? '' : 's'}`}
+              {carregando ? <EsqueletoTexto /> : `${agendamentos.length} atendimento${agendamentos.length === 1 ? '' : 's'}`}
             </p>
           </div>
           <button type="button" className="botao-icone" onClick={() => irPara(somarDias(data, 7))} aria-label="Próxima semana">
@@ -84,7 +85,8 @@ export function VisaoSemana({ data, irPara, aoCarregar }: {
 
         {erro && <p className="mensagem-erro" role="alert">{erro}</p>}
 
-        <div className={`semana-dias${carregando ? ' carregando' : ''}`}>
+        {carregando && <Esqueleto alturas={[52, 52, 52, 52, 52, 52, 52]} />}
+        <div className="semana-dias" hidden={carregando}>
           {dias.map((dia) => {
             const doDia = porDia.get(dia) ?? [];
             return (

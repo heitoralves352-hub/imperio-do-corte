@@ -3,7 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Financas as DadosFinancas } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
-import { BarraTopo } from '../components/BarraTopo'
+import { BarraTopo } from '../components/BarraTopo';
+import { Esqueleto } from '../components/Esqueleto';
 import { IconeAvancar, IconeImpressora, IconeVoltar } from '../components/Icones';
 import {
   dataCurta, dataPorExtenso, dataValida, fimDoMes, hoje, inicioDaSemana, inicioDoMes, nomeDoMes,
@@ -205,8 +206,11 @@ export function Financas() {
       {periodoInvalido && <p className="mensagem-erro" role="alert">A data final precisa ser depois da inicial.</p>}
       {erro && <p className="mensagem-erro" role="alert">{erro}</p>}
 
-      {!periodoInvalido && (
-        <div className={`financas-corpo${carregando ? ' carregando' : ''}`}>
+      {/* Enquanto carrega: blocos no formato do resumo e das listas */}
+      {!periodoInvalido && carregando && <Esqueleto alturas={[150, 20, 140, 20, 120]} />}
+
+      {!periodoInvalido && !carregando && (
+        <div className="financas-corpo">
           {/* Resumo: total, atendimentos e ticket médio */}
           <div className="financas-resumo">
             <span className="financas-rotulo">{rotuloTotal}</span>

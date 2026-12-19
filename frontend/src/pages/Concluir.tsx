@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento, FormaPagamento, Servico } from '../api/tipos';
 import { BarraTopo } from '../components/BarraTopo';
+import { useAviso } from '../components/aviso';
+import { Esqueleto } from '../components/Esqueleto';
 import { IconeCheck } from '../components/Icones';
 import {
   FORMAS_PAGAMENTO, dataCurta, enderecoDaAgenda, hoje, lerValor, reais, valorParaCampo,
@@ -20,6 +22,7 @@ interface Linha {
 export function Concluir() {
   const { id } = useParams();
   const navegar = useNavigate();
+  const avisar = useAviso();
 
   const [agendamento, setAgendamento] = useState<Agendamento | null>(null);
   const [linhas, setLinhas] = useState<Linha[]>([]);
@@ -79,6 +82,7 @@ export function Concluir() {
         formaPagamento: pagamento,
         servicos: marcadas.map((l) => ({ servicoId: l.servicoId, precoCobrado: lerValor(l.valor) })),
       });
+      avisar(`Atendimento concluído · ${reais(total)}`);
       navegar(enderecoDaAgenda(agendamento?.data ?? hoje()), { replace: true });
     } catch (e) {
       setErro(e instanceof Error ? e.message : 'Não foi possível concluir.');
@@ -86,9 +90,16 @@ export function Concluir() {
     }
   }
 
-  if (carregando) return <div className="tela-carregando">Carregando…</div>;
-
   const voltarPara = enderecoDaAgenda(agendamento?.data ?? hoje());
+
+  if (carregando) {
+    return (
+      <section className="tela-form">
+        <BarraTopo titulo="Concluir atendimento" voltarPara={voltarPara} />
+        <Esqueleto alturas={[70, 56, 56, 56, 110, 52]} />
+      </section>
+    );
+  }
 
   if (!agendamento) {
     return (

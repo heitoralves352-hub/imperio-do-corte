@@ -599,3 +599,62 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* manipulation = deixa rolar e tocar, mas desliga o zoom de toque duplo
    (vale para a página toda, porque os filhos herdam a restrição) */
 html { touch-action: manipulation; }
+/* =====================================================================
+   Melhoria 4 - Aviso "Salvo ✓", hora atual e carregamento em blocos
+   ===================================================================== */
+
+/* O atributo hidden sempre esconde (mesmo em quem tem display: flex) */
+[hidden] { display: none !important; }
+
+/* ---------- Aviso (embaixo da tela, acima do menu) ---------- */
+.aviso-area {
+  position: fixed; left: 0; right: 0; z-index: 30;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  display: flex; justify-content: center; padding: 0 16px; pointer-events: none;
+}
+.aviso {
+  display: flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 12px 18px; border-radius: 14px; pointer-events: auto; cursor: pointer;
+  background: #f2ebdd; color: #121214; font-weight: 600; font-size: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  animation: aviso-entrar 0.25s ease-out;
+}
+.aviso svg { width: 18px; height: 18px; flex-shrink: 0; color: #2f7a4b; stroke-width: 3; }
+@keyframes aviso-entrar {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 900px) {
+  .aviso-area { bottom: 28px; left: 220px; } /* no computador o menu fica na lateral */
+}
+@media print {
+  .aviso-area { display: none; }
+}
+
+/* ---------- Hora atual na Agenda ---------- */
+.agenda-lista li.agora { position: relative; }
+.agenda-lista li.agora > .horario { border-color: var(--dourado); border-style: solid; }
+.marca-agora {
+  position: absolute; top: -8px; left: 12px; z-index: 1;
+  padding: 1px 8px; border-radius: 99px;
+  background: var(--dourado); color: var(--fundo);
+  font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ---------- Carregando em blocos (skeleton) ---------- */
+.esqueleto-lista { display: flex; flex-direction: column; gap: 8px; }
+.esqueleto {
+  display: block; border-radius: 14px;
+  background: linear-gradient(90deg, var(--superficie) 25%, #2a2a31 50%, var(--superficie) 75%);
+  background-size: 200% 100%;
+  animation: esqueleto-brilho 1.3s ease-in-out infinite;
+}
+.esqueleto-texto { display: inline-block; height: 12px; border-radius: 6px; vertical-align: middle; }
+@keyframes esqueleto-brilho {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+/* Quem pediu ao celular "menos movimento" vê os blocos parados */
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto, .aviso { animation: none; }
+}

@@ -4,6 +4,8 @@ import { api } from '../api/cliente';
 import type { Agendamento, Servico } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
 import { BarraTopo } from '../components/BarraTopo';
+import { useAviso } from '../components/aviso';
+import { Esqueleto } from '../components/Esqueleto';
 import { dataCurta, dataValida, enderecoDaAgenda, hoje, horaTexto, reais } from '../utils/formatos';
 
 // Uma tela para as duas situações:
@@ -15,6 +17,7 @@ export function AgendamentoForm() {
   const [parametros] = useSearchParams();
   const navegar = useNavigate();
   const { sessao } = useAuth();
+  const avisar = useAviso();
 
   const [data, setData] = useState(() => {
     const d = parametros.get('data');
@@ -104,6 +107,7 @@ export function AgendamentoForm() {
     try {
       if (editando) await api.put(`/agendamentos/${id}`, corpo);
       else await api.post('/agendamentos', corpo);
+      avisar(editando ? 'Alterações salvas' : `${clienteNome.trim()} agendado às ${hora}`);
       navegar(enderecoDaAgenda(data), { replace: true });
     } catch (e) {
       setErro(e instanceof Error ? e.message : 'Não foi possível salvar.');
@@ -116,6 +120,7 @@ export function AgendamentoForm() {
     setSalvando(true);
     try {
       await api.delete(`/agendamentos/${id}`);
+      avisar(`Horário das ${original?.hora} liberado`);
       navegar(enderecoDaAgenda(original?.data ?? data), { replace: true });
     } catch (e) {
       setErro(e instanceof Error ? e.message : 'Não foi possível desmarcar.');
@@ -127,7 +132,12 @@ export function AgendamentoForm() {
   const voltarPara = enderecoDaAgenda(original?.data ?? data);
 
   if (carregando) {
-    return <div className="tela-carregando">Carregando…</div>;
+    return (
+      <section className="tela-form">
+        <BarraTopo titulo={editando ? 'Editar agendamento' : 'Novo agendamento'} voltarPara={voltarPara} />
+        <Esqueleto alturas={[74, 74, 96, 110, 52]} />
+      </section>
+    );
   }
 
   // Atendimento concluído não é mais editado (já faz parte das finanças)

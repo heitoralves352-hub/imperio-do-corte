@@ -2,7 +2,9 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../api/cliente';
 import type { Servico } from '../api/tipos';
 import { lerValor, reais, valorParaCampo } from '../utils/formatos';
-import { BarraTopo } from '../components/BarraTopo'
+import { BarraTopo } from '../components/BarraTopo';
+import { useAviso } from '../components/aviso';
+import { Esqueleto } from '../components/Esqueleto';
 
 // Tabela de preços: alterar preço/nome, adicionar e desativar serviços.
 // Serviço nunca é apagado (o histórico das finanças precisa dele): só desativado.
@@ -10,6 +12,7 @@ export function Servicos() {
   const [servicos, setServicos] = useState<Servico[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
+  const avisar = useAviso();
 
   // Qual serviço está sendo editado (só um por vez)
   const [editandoId, setEditandoId] = useState<number | null>(null);
@@ -32,6 +35,7 @@ export function Servicos() {
     try {
       const salvo = await api.put<Servico>(`/servicos/${servico.id}`, { ...servico, ativo: !servico.ativo });
       atualizarLista(salvo);
+      avisar(`${salvo.nome} ${salvo.ativo ? 'reativado' : 'desativado'}`);
     } catch (e) {
       setErro(e instanceof Error ? e.message : 'Não foi possível alterar.');
     }
@@ -50,7 +54,7 @@ export function Servicos() {
       {erro && <p className="mensagem-erro" role="alert">{erro}</p>}
 
       {carregando ? (
-        <p className="texto-suave">Carregando…</p>
+        <Esqueleto alturas={[60, 60, 60, 60]} />
       ) : (
         <>
           <ul className="servicos-lista">
@@ -61,6 +65,7 @@ export function Servicos() {
                   servico={s}
                   aoSalvar={(salvo) => {
                     atualizarLista(salvo);
+                    avisar(`${salvo.nome} salvo · ${reais(salvo.preco)}`);
                     setEditandoId(null);
                   }}
                   aoCancelar={() => setEditandoId(null)}
@@ -84,7 +89,12 @@ export function Servicos() {
             {ativos.length === 0 && <li className="texto-suave">Nenhum serviço ativo. Adicione o primeiro abaixo.</li>}
           </ul>
 
-          <NovoServico aoAdicionar={atualizarLista} />
+          <NovoServico
+            aoAdicionar={(novo) => {
+              atualizarLista(novo);
+              avisar(`${novo.nome} adicionado`);
+            }}
+          />
 
           {desativados.length > 0 && (
             <>

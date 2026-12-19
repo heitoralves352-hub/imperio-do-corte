@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { RotaProtegida } from './auth/RotaProtegida';
+import { AvisoProvider } from './components/AvisoProvider';
 import { Layout } from './components/Layout';
 import { Login } from './pages/Login';
 import { Agenda } from './pages/Agenda';
@@ -13,6 +14,7 @@ import { Financas } from './pages/Financas';
 export default function App() {
   return (
     <AuthProvider>
+      <AvisoProvider>
       <BrowserRouter>
         <Routes>
           {/* Rota pública */}
@@ -38,6 +40,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
+      </AvisoProvider>
     </AuthProvider>
   );
 }

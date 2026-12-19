@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
+import { Esqueleto, EsqueletoTexto } from './Esqueleto';
 import { IconeAvancar, IconeCheck, IconeMais, IconeNota, IconeVoltar } from './Icones';
 import { dataPorExtenso, hoje, horaTexto, horarioJaComecou, nomePagamento, reais, somarDias } from '../utils/formatos';
 
@@ -48,6 +49,26 @@ export function VisaoDia({ data, irPara }: { data: string; irPara: (novaData: st
   const qtdAgendados = agendamentos.filter((a) => a.status === 'AGENDADO').length;
   const qtdConcluidos = agendamentos.length - qtdAgendados;
 
+  // ---------- Hora atual ("Agora") ----------
+  // O relógio da tela anda sozinho: a cada minuto atualiza a marca "Agora"
+  // e o botão Concluir (que aparece quando o horário começa).
+  const [agora, setAgora] = useState(() => new Date());
+  useEffect(() => {
+    const relogio = window.setInterval(() => setAgora(new Date()), 60_000);
+    return () => window.clearInterval(relogio);
+  }, []);
+  const horaAtual = ehHoje ? horaTexto(agora.getHours()) : null;
+
+  // Ao abrir o dia de hoje, rola a lista até a hora atual (só uma vez por dia
+  // aberto, para não ficar puxando a tela enquanto o barbeiro rola)
+  const linhaAgora = useRef<HTMLLIElement>(null);
+  const jaRolouNoDia = useRef<string | null>(null);
+  useEffect(() => {
+    if (carregando || !ehHoje || jaRolouNoDia.current === data) return;
+    jaRolouNoDia.current = data;
+    linhaAgora.current?.scrollIntoView({ block: 'center' });
+  }, [carregando, ehHoje, data]);
+
   return (
     <>
       {/* Navegação entre os dias */}
@@ -59,7 +80,7 @@ export function VisaoDia({ data, irPara }: { data: string; irPara: (novaData: st
           <h2>{dataPorExtenso(data)}</h2>
           <p>
             {ehHoje ? 'Hoje · ' : ''}
-            {carregando ? 'Carregando…' : resumoDoDia(qtdAgendados, qtdConcluidos)}
+            {carregando ? <EsqueletoTexto /> : resumoDoDia(qtdAgendados, qtdConcluidos)}
           </p>
         </div>
         <button type="button" className="botao-icone" onClick={() => irPara(somarDias(data, 1))} aria-label="Próximo dia">
@@ -75,31 +96,38 @@ export function VisaoDia({ data, irPara }: { data: string; irPara: (novaData: st
 
       {erro && <p className="mensagem-erro" role="alert">{erro}</p>}
 
-      <ul className={`agenda-lista${carregando ? ' carregando' : ''}`}>
-        {horarios.map((hora) => {
-          const agendamento = porHora.get(hora);
-          return (
-            <li key={hora}>
-              {agendamento ? (
-                <Horario agendamento={agendamento} aoConcluir={() => navegar(`/agendamento/${agendamento.id}/concluir`)} />
-              ) : (
-                <Link className="horario horario-livre" to={`/agendamento/novo?data=${data}&hora=${hora}`}>
-                  <span className="horario-hora">{hora}</span>
-                  <span className="horario-info">Livre</span>
-                  <span className="horario-acao">
-                    <IconeMais /> Agendar
-                  </span>
-                </Link>
-              )}
+      {/* Enquanto carrega: blocos no formato dos horários (e não "Livre" em tudo) */}
+      {carregando ? (
+        <Esqueleto alturas={horarios.slice(0, 10).map(() => 60)} />
+      ) : (
+        <ul className="agenda-lista">
+          {horarios.map((hora) => {
+            const agendamento = porHora.get(hora);
+            const ehAgora = hora === horaAtual;
+            return (
+              <li key={hora} ref={ehAgora ? linhaAgora : undefined} className={ehAgora ? 'agora' : undefined}>
+                {ehAgora && <span className="marca-agora">Agora</span>}
+                {agendamento ? (
+                  <Horario agendamento={agendamento} aoConcluir={() => navegar(`/agendamento/${agendamento.id}/concluir`)} />
+                ) : (
+                  <Link className="horario horario-livre" to={`/agendamento/novo?data=${data}&hora=${hora}`}>
+                    <span className="horario-hora">{hora}</span>
+                    <span className="horario-info">Livre</span>
+                    <span className="horario-acao">
+                      <IconeMais /> Agendar
+                    </span>
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+          {foraDaFaixa.map((agendamento) => (
+            <li key={agendamento.id}>
+              <Horario agendamento={agendamento} aoConcluir={() => navegar(`/agendamento/${agendamento.id}/concluir`)} />
             </li>
-          );
-        })}
-        {foraDaFaixa.map((agendamento) => (
-          <li key={agendamento.id}>
-            <Horario agendamento={agendamento} aoConcluir={() => navegar(`/agendamento/${agendamento.id}/concluir`)} />
-          </li>
-        ))}
-      </ul>
+          ))}
+        </ul>
+      )}
     </>
   );
 }
