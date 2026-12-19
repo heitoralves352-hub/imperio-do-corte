@@ -2,7 +2,7 @@
 
 Sistema de **agendamento e finanças** para barbearias. O barbeiro marca os horários, conclui os atendimentos com a forma de pagamento e acompanha quanto entrou no dia, na semana ou no mês. Funciona no celular como um app (PWA), sem precisar de loja de aplicativos.
 
-**Site:** https://imperio-do-corte.vercel.app
+**Site:** (https://imperio-do-corte-six.vercel.app/)
 **API:** https://imperio-do-corte-api.vercel.app/api/health
 
 ---
