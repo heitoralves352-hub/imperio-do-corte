@@ -1,0 +1,660 @@
+/* =====================================================================
+   Império do Corte - tema (as mesmas cores do design)
+   ===================================================================== */
+:root {
+  --fundo: #121214;
+  --superficie: #1c1c21;
+  --borda: #33333a;
+  --borda-suave: #26262c;
+  --texto: #f2ebdd;
+  --texto-suave: #a8a196;
+  --dourado: #c9a227;
+  --dourado-claro: #e2c15a;
+  --dourado-fundo: #2a2415;
+  --sucesso: #7fcb9b;
+  --erro: #f08a8a;
+
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--dourado); }
+:focus-visible { outline: 2px solid var(--dourado); outline-offset: 2px; }
+
+.texto-suave { color: var(--texto-suave); }
+.mensagem-erro {
+  margin: 0; padding: 12px 14px; border-radius: 10px;
+  background: #3a1c1c; color: var(--erro); font-size: 14px;
+}
+.tela-carregando {
+  min-height: 100vh; display: grid; place-items: center; color: var(--texto-suave);
+}
+
+/* ---------- Botões e campos ---------- */
+.botao-principal {
+  height: 54px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--dourado); color: var(--fundo); font-size: 17px; font-weight: 700;
+}
+.botao-principal:hover { background: var(--dourado-claro); }
+.botao-principal:disabled { opacity: 0.6; cursor: wait; }
+
+.campo { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; }
+.campo input {
+  height: 52px; padding: 0 16px; border-radius: 12px; font-size: 16px; font-weight: 400;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.campo input::placeholder { color: #8a8478; }
+
+/* ---------- Login ---------- */
+.login {
+  min-height: 100vh; max-width: 480px; margin: 0 auto;
+  display: flex; flex-direction: column;
+}
+
+/* Parte de cima com a logo.
+   Para usar uma foto da barbearia, coloque o arquivo em public/fundo-login.jpg
+   e troque a linha "background" abaixo por:
+   background: linear-gradient(180deg, rgba(18,18,20,.35), rgba(18,18,20,.6) 55%, var(--fundo)),
+               url('/fundo-login.jpg') center / cover; */
+.login-topo {
+  min-height: 44vh; padding: 40px 24px 24px;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 45%, var(--dourado-fundo), var(--fundo) 65%);
+}
+.login-logo { margin: 0; }
+.login-logo img {
+  display: block; width: 250px; max-width: 68vw; height: auto;
+  mix-blend-mode: lighten; /* some com o fundo escuro da imagem da logo */
+}
+
+/* Quadrado com e-mail e senha */
+.login-cartao {
+  margin: 8px 20px 0; padding: 22px 18px;
+  display: flex; flex-direction: column; gap: 16px;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px;
+}
+.login-cartao .campo input { background: var(--fundo); }
+
+/* Campo de senha com o botão do olho dentro */
+.campo-senha { position: relative; }
+.campo-senha input { width: 100%; padding-right: 52px; }
+.botao-olho {
+  position: absolute; top: 0; right: 0; width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border: 0; background: none; cursor: pointer; color: var(--texto-suave);
+}
+.botao-olho:hover { color: var(--texto); }
+
+.login-rodape { margin: auto 0 0; padding: 28px 0 24px; text-align: center; color: var(--texto-suave); font-size: 13px; }
+
+/* Celular: menu fixo embaixo */
+.menu {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+  background: #17171b; border-top: 1px solid var(--borda-suave);
+}
+.menu-marca { display: none; }
+.menu-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 52px; border: 0; background: none; cursor: pointer;
+  color: var(--texto-suave); text-decoration: none; font-size: 12px; font-weight: 500;
+}
+.menu-item.active { color: var(--dourado); font-weight: 600; }
+.menu-item:hover { color: var(--texto); }
+
+/* ---------- Moldura das telas internas ---------- */
+.layout { min-height: 100vh; }
+.conteudo { padding: 20px 16px 110px; max-width: 760px; margin: 0 auto; }
+
+/* Computador: menu na lateral */
+@media (min-width: 900px) {
+  .layout { display: flex; }
+  .menu {
+    position: sticky; top: 0; height: 100vh; width: 220px; flex-shrink: 0;
+    display: flex; flex-direction: column; gap: 4px; padding: 24px 12px;
+    border-top: 0; border-right: 1px solid var(--borda-suave);
+  }
+  .menu-marca {
+    display: block; padding: 0 12px 20px; color: var(--dourado);
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 14px;
+  }
+  .menu-item { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 12px; border-radius: 10px; font-size: 15px; }
+  .menu-item.active { background: var(--dourado-fundo); }
+  .menu-sair { margin-top: auto; }
+  .conteudo { flex: 1; padding: 32px; }
+}
+
+/* ---------- Páginas ---------- */
+.pagina { display: flex; flex-direction: column; gap: 12px; }
+.pagina-titulo { margin: 0; font-size: 24px; }
+
+/* =====================================================================
+   Etapa 4 - Agenda
+   ===================================================================== */
+
+/* ---------- Botões extras ---------- */
+.botao-icone {
+  width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center;
+  border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie);
+  color: var(--texto); cursor: pointer; text-decoration: none;
+}
+.botao-icone:hover { border-color: var(--dourado); color: var(--dourado); }
+.botao-secundario {
+  height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer; font-weight: 600;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.botao-perigo {
+  height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer; font-weight: 700;
+  border: 0; background: #b84444; color: #fff;
+}
+.botao-perigo-texto {
+  height: 48px; width: 100%; border-radius: 12px; cursor: pointer; font-weight: 600;
+  border: 1px solid #5a2a2a; background: none; color: var(--erro);
+}
+.selo {
+  flex-shrink: 0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--dourado-fundo); color: var(--dourado-claro);
+}
+
+/* ---------- Agenda do dia ---------- */
+.agenda-dia { display: flex; align-items: center; gap: 10px; }
+.agenda-dia-texto { flex: 1; text-align: center; min-width: 0; }
+.agenda-dia-texto h1 { margin: 0; font-size: 19px; }
+.agenda-dia-texto p { margin: 2px 0 0; font-size: 13px; color: var(--texto-suave); }
+.botao-hoje {
+  align-self: center; height: 34px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--dourado); background: none; color: var(--dourado); font-weight: 600; font-size: 13px;
+}
+
+.agenda-lista { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.agenda-lista.carregando { opacity: 0.5; pointer-events: none; }
+
+.horario {
+  display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 14px;
+  border-radius: 14px; border: 1px solid var(--borda-suave); background: var(--superficie);
+  color: var(--texto); text-decoration: none;
+}
+.horario-hora { width: 48px; flex-shrink: 0; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.horario-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.horario-info strong { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.horario-info small { font-size: 13px; color: var(--texto-suave); display: flex; align-items: center; gap: 6px; }
+.horario-obs { display: inline-flex; color: var(--dourado); }
+
+/* Livre: discreto, toca para agendar */
+.horario-livre { background: none; border-style: dashed; color: var(--texto-suave); }
+.horario-livre .horario-hora { color: var(--texto-suave); font-weight: 600; }
+.horario-acao { display: flex; align-items: center; gap: 4px; color: var(--dourado); font-size: 13px; font-weight: 600; }
+.horario-acao svg { width: 16px; height: 16px; }
+.horario-livre:hover { border-color: var(--dourado); }
+
+/* Agendado: o nome toca para editar; botão Concluir quando o horário já começou */
+.horario-agendado { padding: 0 14px 0 0; }
+.horario-link {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; align-self: stretch;
+  padding: 10px 0 10px 14px; color: inherit; text-decoration: none;
+}
+.horario-agendado.em-andamento { border-color: var(--dourado); background: var(--dourado-fundo); }
+.botao-concluir {
+  flex-shrink: 0; height: 38px; padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--dourado); color: var(--fundo); font-weight: 700; font-size: 14px;
+}
+.botao-concluir:hover { background: var(--dourado-claro); }
+
+/* Concluído: valor e forma de pagamento */
+.horario-concluido { opacity: 0.85; }
+.horario-valor { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-weight: 700; font-size: 15px; }
+.horario-valor small { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--sucesso); }
+.horario-valor svg { width: 14px; height: 14px; }
+
+
+
+/* ---------- Telas de formulário (agendar, concluir) ---------- */
+.tela-form {
+  max-width: 560px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 14px;
+}
+.tela-form-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.tela-form-topo h1 { margin: 0; font-size: 20px; }
+
+.form { display: flex; flex-direction: column; gap: 18px; }
+.form-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-dica { margin: -6px 0 0; font-size: 13px; font-weight: 400; color: var(--texto-suave); }
+.campo em { font-style: normal; font-weight: 400; color: var(--texto-suave); }
+fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.campo select, .campo textarea {
+  border-radius: 12px; font-size: 16px; font-weight: 400;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.campo select { height: 52px; padding: 0 12px; }
+.campo input[type="date"] { width: 100%; min-width: 0; }
+.campo textarea { padding: 14px 16px; resize: vertical; }
+.campo textarea::placeholder { color: #8a8478; }
+
+/* Serviços como botões que ligam e desligam */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  height: 42px; padding: 0 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.chip small { font-weight: 400; color: var(--texto-suave); margin-left: 4px; }
+.chip.marcado { border-color: var(--dourado); background: var(--dourado-fundo); color: var(--dourado-claro); }
+.chip:disabled { opacity: 0.5; cursor: default; }
+
+/* Desmarcar */
+.desmarcar { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--borda-suave); }
+.desmarcar p { margin: 0 0 12px; }
+.desmarcar-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+
+/* ---------- Concluir atendimento ---------- */
+.cartao-cliente {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border-radius: 14px; border: 1px solid var(--borda); background: var(--superficie);
+}
+.cartao-cliente strong { display: block; font-size: 17px; }
+.cartao-cliente small { color: var(--texto-suave); font-size: 13px; }
+.rotulo-secao { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-suave); }
+
+.lista-servicos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lista-servicos li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 8px 6px 14px; border-radius: 12px; border: 1px solid var(--borda-suave); background: var(--superficie);
+}
+.lista-servicos li.marcado { border-color: var(--dourado); }
+.servico-check { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 600; }
+.servico-check input { position: absolute; opacity: 0; pointer-events: none; }
+.caixa {
+  width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center;
+  border-radius: 7px; border: 2px solid var(--borda); color: transparent;
+}
+.caixa svg { width: 16px; height: 16px; stroke-width: 3; }
+.servico-check input:checked + .caixa { background: var(--dourado); border-color: var(--dourado); color: var(--fundo); }
+.servico-check input:focus-visible + .caixa { outline: 2px solid var(--dourado); outline-offset: 2px; }
+.servico-valor {
+  display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 10px; width: 132px;
+  border-radius: 10px; border: 1px solid var(--borda); background: var(--fundo); font-size: 14px; color: var(--texto-suave);
+}
+.servico-valor input { width: 100%; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; text-align: right; color: var(--texto); }
+.servico-valor input:disabled { color: var(--texto-suave); }
+
+.pagamentos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pagamento {
+  height: 52px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--borda); background: var(--superficie);
+}
+.pagamento svg { width: 18px; height: 18px; }
+.pagamento.marcado { border-color: var(--dourado); background: var(--dourado-fundo); color: var(--dourado-claro); }
+
+.total {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding-top: 14px; border-top: 1px solid var(--borda-suave);
+}
+.total span { color: var(--texto-suave); }
+.total strong { font-size: 26px; }
+
+
+/* =====================================================================
+   Etapa 5 - Serviços e preços
+   ===================================================================== */
+.servicos-dica { margin: -4px 0 4px; font-size: 14px; }
+.servicos-subtitulo {
+  margin: 18px 0 2px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--texto-suave); font-weight: 600;
+}
+.servicos-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+.servico-linha {
+  display: flex; align-items: center; gap: 10px; padding: 0 10px 0 0;
+  border-radius: 14px; border: 1px solid var(--borda-suave); background: var(--superficie);
+}
+.servico-dados {
+  flex: 1; min-width: 0; min-height: 60px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+}
+.servico-dados strong { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.servico-dados span { font-size: 16px; font-weight: 700; color: var(--dourado); font-variant-numeric: tabular-nums; }
+.servico-acao {
+  flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+  border: 1px solid var(--borda); background: none;
+}
+.servico-acao:hover { border-color: var(--dourado); color: var(--dourado); }
+
+.servico-linha.desativado { opacity: 0.6; }
+.servico-linha.desativado .servico-dados { cursor: default; }
+.servico-linha.desativado .servico-dados span { color: var(--texto-suave); }
+
+/* Linha aberta para editar */
+.servico-linha.editando { padding: 12px; border-color: var(--dourado); }
+.servico-form { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.servico-campos { display: flex; gap: 10px; }
+.servico-campos > input {
+  flex: 1; min-width: 0; height: 48px; padding: 0 14px; border-radius: 12px; font-size: 16px;
+  border: 1px solid var(--borda); background: var(--fundo);
+}
+.servico-campos .servico-valor { height: 48px; width: 120px; flex-shrink: 0; }
+.servico-botoes { display: flex; gap: 8px; }
+.servico-botoes .botao-perigo-texto { width: auto; margin-right: auto; padding: 0 14px; }
+.servico-botoes .botao-concluir, .servico-botoes .botao-secundario { height: 48px; padding: 0 14px; }
+
+/* Adicionar */
+.servico-novo { display: flex; flex-direction: column; gap: 12px; }
+.servico-novo .servico-campos > input { background: var(--superficie); }
+.servico-novo .servico-valor { background: var(--superficie); }
+
+/* =====================================================================
+   Etapa 6 - Semana e impressão
+   ===================================================================== */
+
+/* ---------- Na tela ---------- */
+.semana-tela { display: flex; flex-direction: column; gap: 14px; }
+.semana-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.botao-imprimir {
+  display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--dourado); background: none; color: var(--dourado); font-weight: 600; font-size: 14px;
+}
+.botao-imprimir svg { width: 18px; height: 18px; }
+.botao-imprimir:hover { background: var(--dourado-fundo); }
+.agenda-dia-texto h2 { margin: 0; font-size: 19px; }
+
+.semana-dias { display: flex; flex-direction: column; gap: 10px; }
+.semana-dias.carregando { opacity: 0.5; pointer-events: none; }
+.semana-dia { border-radius: 14px; border: 1px solid var(--borda-suave); background: var(--superficie); overflow: hidden; }
+.semana-dia.hoje { border-color: var(--dourado); }
+.semana-dia-titulo {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; color: var(--texto); text-decoration: none;
+}
+.semana-dia-titulo strong { font-size: 15px; }
+.semana-dia-titulo span { font-size: 13px; color: var(--texto-suave); }
+.semana-dia.hoje .semana-dia-titulo strong { color: var(--dourado); }
+.semana-dia ul { list-style: none; margin: 0; padding: 0 14px 6px; }
+.semana-dia li {
+  display: flex; align-items: center; gap: 12px; padding: 9px 0;
+  border-top: 1px solid var(--borda-suave); font-size: 14px;
+}
+.semana-hora { width: 44px; flex-shrink: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.semana-cliente { flex: 1; min-width: 0; display: flex; flex-direction: column; font-weight: 600; }
+.semana-cliente small { font-weight: 400; font-size: 12px; color: var(--texto-suave); }
+.semana-dia li.concluido { color: var(--texto-suave); }
+.semana-ok { font-size: 12px; font-weight: 600; color: var(--sucesso); }
+
+/* No computador, os dias ficam em duas colunas */
+@media (min-width: 900px) {
+  .semana-dias { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+/* A folha de impressão não aparece na tela */
+.folha-impressao { display: none; }
+
+/* ---------- Na impressão / PDF ---------- */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+
+  /* Papel branco e letra preta, e esconde tudo o que é da tela */
+  :root, html, body { color-scheme: light; background: #fff !important; color: #000 !important; }
+  .menu, .semana-tela { display: none !important; }
+  .layout, .conteudo { display: block; padding: 0 !important; margin: 0; max-width: none; }
+
+  .folha-impressao { display: block; font-family: Arial, Helvetica, sans-serif; color: #000; }
+  .folha-topo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4mm; }
+  .folha-topo strong { font-size: 15pt; letter-spacing: 1px; text-transform: uppercase; }
+  .folha-topo span { font-size: 11pt; }
+
+  .folha-grade { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .folha-grade th, .folha-grade td { border: 0.6pt solid #888; padding: 1mm 1.5mm; vertical-align: top; }
+  .folha-grade th { background: #eee; font-size: 9.5pt; text-align: left; }
+  .folha-grade td { height: 10.5mm; font-size: 8.5pt; overflow: hidden; }
+  .folha-grade td strong { display: block; font-size: 9pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .folha-grade td small { display: block; font-size: 7.5pt; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .folha-grade .folha-hora { width: 13mm; font-weight: 700; background: #eee; }
+  .folha-grade th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .folha-grade .folha-hora { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .folha-rodape { margin-top: 3mm; font-size: 8pt; color: #555; }
+}
+
+
+/* =====================================================================
+   Etapa 7 - Finanças
+   ===================================================================== */
+
+/* Abas Hoje / Semana / Mês / Datas */
+.abas {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px;
+  border-radius: 14px; background: var(--superficie); border: 1px solid var(--borda-suave);
+}
+.aba {
+  height: 40px; border: 0; border-radius: 10px; cursor: pointer;
+  background: none; color: var(--texto-suave); font-weight: 600; font-size: 14px;
+}
+.aba.marcada { background: var(--dourado); color: var(--fundo); }
+
+.financas-corpo { display: flex; flex-direction: column; gap: 10px; }
+.financas-corpo.carregando { opacity: 0.5; }
+
+/* Cartão do resumo */
+.financas-resumo {
+  padding: 18px; border-radius: 16px; border: 1px solid var(--borda); background: var(--superficie);
+}
+.financas-rotulo { display: block; font-size: 13px; color: var(--texto-suave); }
+.financas-total { display: block; margin: 4px 0 14px; font-size: 34px; color: var(--dourado); font-variant-numeric: tabular-nums; }
+.financas-numeros {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  padding-top: 14px; border-top: 1px solid var(--borda-suave);
+}
+.financas-numeros strong { display: block; margin-top: 2px; font-size: 20px; }
+
+/* Listas por pagamento, serviço e dia */
+.financas-lista {
+  list-style: none; margin: 0; padding: 4px 14px; display: flex; flex-direction: column;
+  border-radius: 14px; border: 1px solid var(--borda-suave); background: var(--superficie);
+}
+.financas-lista > li { padding: 10px 0; }
+.financas-lista > li + li { border-top: 1px solid var(--borda-suave); }
+.financas-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15px; }
+.financas-linha span { font-weight: 600; }
+.financas-linha small { font-weight: 400; font-size: 13px; color: var(--texto-suave); }
+.financas-linha strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.financas-barra { height: 6px; margin-top: 8px; border-radius: 99px; background: var(--borda-suave); overflow: hidden; }
+.financas-barra div { height: 100%; border-radius: 99px; background: var(--dourado); }
+.financas-vazio { margin: 6px 0 0; text-align: center; }
+
+/* Cabeçalho e rodapé que só existem no papel */
+.financas-impressao-topo, .financas-impressao-rodape { display: none; }
+
+/* No computador: limita a largura para os números não ficarem longe demais */
+@media (min-width: 900px) {
+  .financas { max-width: 640px; }
+}
+
+/* ---------- Impressão (A4 em pé) ---------- */
+@media print {
+  /* A Semana usa a folha deitada; as Finanças usam uma página com nome próprio, em pé */
+  @page financas { size: A4 portrait; margin: 14mm; }
+
+  /* Troca as cores do tema escuro por cores de papel, só nesta tela */
+  .financas {
+    page: financas;
+    --fundo: #fff; --superficie: #fff; --texto: #000; --texto-suave: #555;
+    --borda: #bbb; --borda-suave: #ddd; --dourado: #000;
+    color: #000; font-family: Arial, Helvetica, sans-serif; max-width: none;
+  }
+  .financas-controles { display: none !important; }
+  .financas-impressao-topo {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 3mm; border-bottom: 1pt solid #000; margin-bottom: 2mm;
+  }
+  .financas-impressao-topo strong { font-size: 15pt; letter-spacing: 1px; text-transform: uppercase; }
+  .financas-impressao-topo span { font-size: 11pt; }
+  .financas-impressao-rodape { display: block; margin-top: 4mm; font-size: 8pt; color: #555; }
+  .financas-resumo, .financas-lista { break-inside: avoid; }
+  .financas-barra { border: 0.5pt solid #999; }
+  .financas-barra div { background: #555; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+/* =====================================================================
+   Melhoria 1 - Barra de topo única
+   ===================================================================== */
+/* Faixa com fundo, presa no topo ao rolar. As margens negativas "anulam"
+   o espaço da moldura (.conteudo) para a faixa ir de uma borda à outra. */
+.barra-topo {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 12px;
+  margin: -20px -16px 4px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  background: var(--superficie); border-bottom: 1px solid var(--borda);
+}
+.barra-topo-textos { flex: 1; min-width: 0; }
+.barra-topo-marca {
+  display: flex; align-items: center; gap: 6px;
+  font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--dourado);
+}
+.barra-topo-marca svg { width: 15px; height: 15px; }
+.barra-topo h1 {
+  margin: 2px 0 0; font-size: 21px; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.barra-topo-acoes { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* Telas de formulário (agendar, concluir) têm outra moldura */
+.tela-form .barra-topo { margin: -16px -16px 4px; }
+
+/* Computador: vira um cartão arredondado. A sombra da cor do fundo
+   esconde o que rola por trás, no espaço acima do cartão. */
+@media (min-width: 900px) {
+  .barra-topo,
+  .tela-form .barra-topo {
+    top: 16px; margin: 0 0 8px; padding: 16px 20px;
+    border: 1px solid var(--borda); border-radius: 16px;
+    box-shadow: 0 -18px 0 6px var(--fundo);
+  }
+}
+
+/* No papel a barra não aparece */
+@media print {
+  .barra-topo { display: none !important; }
+}
+/* =====================================================================
+   Melhorias 2 e 3 - Calendário, Agenda Dia | Semana e Configurações
+   ===================================================================== */
+
+/* Botão 📅: o campo de data fica invisível por cima do botão.
+   overflow: hidden corta o que passar da borda (e o que é cortado não
+   recebe toque): no iPhone o campo de data tem largura própria e "vazava"
+   por cima do botão PDF ao lado. */
+.botao-calendario { position: relative; cursor: pointer; overflow: hidden; }
+.botao-calendario input {
+  position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%; min-width: 0; max-width: 100%;
+  margin: 0; padding: 0; border: 0;
+  -webkit-appearance: none; appearance: none; /* tira a largura própria do iPhone */
+  opacity: 0; cursor: pointer; font-size: 16px; /* 16px: o iPhone não dá zoom ao tocar */
+}
+/* Os botões ao lado do 📅 ficam por cima, por garantia */
+.barra-topo-acoes .botao-imprimir { position: relative; z-index: 1; }
+
+/* Abas com 2 opções (Dia | Semana) */
+.abas.abas-2 { grid-template-columns: 1fr 1fr; }
+
+/* Na impressão da Semana, as abas também somem */
+@media print {
+  .agenda-abas { display: none !important; }
+}
+
+/* ---------- Configurações ---------- */
+.config-cartao {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 18px 16px; border-radius: 16px;
+  border: 1px solid var(--borda-suave); background: var(--superficie);
+}
+.config-cartao h2 { margin: 0; font-size: 17px; }
+.config-cartao .campo input,
+.config-cartao .campo select { background: var(--fundo); }
+.config-dica { margin: -4px 0 0; }
+.config-conta { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.config-conta span { color: var(--texto-suave); font-size: 14px; }
+.config-sair { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.config-sair svg { width: 18px; height: 18px; }
+
+.mensagem-ok { margin: 0; color: var(--sucesso); font-weight: 600; font-size: 14px; }
+
+@media (min-width: 900px) {
+  .configuracoes { max-width: 560px; }
+}
+
+/* =====================================================================
+   Tela fixa: sem zoom de pinça e sem zoom de toque duplo
+   ===================================================================== */
+/* manipulation = deixa rolar e tocar, mas desliga o zoom de toque duplo
+   (vale para a página toda, porque os filhos herdam a restrição) */
+html { touch-action: manipulation; }
+/* =====================================================================
+   Melhoria 4 - Aviso "Salvo ✓", hora atual e carregamento em blocos
+   ===================================================================== */
+
+/* O atributo hidden sempre esconde (mesmo em quem tem display: flex) */
+[hidden] { display: none !important; }
+
+/* ---------- Aviso (embaixo da tela, acima do menu) ---------- */
+.aviso-area {
+  position: fixed; left: 0; right: 0; z-index: 30;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  display: flex; justify-content: center; padding: 0 16px; pointer-events: none;
+}
+.aviso {
+  display: flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 12px 18px; border-radius: 14px; pointer-events: auto; cursor: pointer;
+  background: #f2ebdd; color: #121214; font-weight: 600; font-size: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  animation: aviso-entrar 0.25s ease-out;
+}
+.aviso svg { width: 18px; height: 18px; flex-shrink: 0; color: #2f7a4b; stroke-width: 3; }
+@keyframes aviso-entrar {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 900px) {
+  .aviso-area { bottom: 28px; left: 220px; } /* no computador o menu fica na lateral */
+}
+@media print {
+  .aviso-area { display: none; }
+}
+
+/* ---------- Hora atual na Agenda ---------- */
+.agenda-lista li.agora { position: relative; }
+.agenda-lista li.agora > .horario { border-color: var(--dourado); border-style: solid; }
+.marca-agora {
+  position: absolute; top: -8px; left: 12px; z-index: 1;
+  padding: 1px 8px; border-radius: 99px;
+  background: var(--dourado); color: var(--fundo);
+  font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ---------- Carregando em blocos (skeleton) ---------- */
+.esqueleto-lista { display: flex; flex-direction: column; gap: 8px; }
+.esqueleto {
+  display: block; border-radius: 14px;
+  background: linear-gradient(90deg, var(--superficie) 25%, #2a2a31 50%, var(--superficie) 75%);
+  background-size: 200% 100%;
+  animation: esqueleto-brilho 1.3s ease-in-out infinite;
+}
+.esqueleto-texto { display: inline-block; height: 12px; border-radius: 6px; vertical-align: middle; }
+@keyframes esqueleto-brilho {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+/* Quem pediu ao celular "menos movimento" vê os blocos parados */
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto, .aviso { animation: none; }
+}
