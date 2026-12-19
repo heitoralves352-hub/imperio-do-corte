@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
+import { BarraTopo } from '../components/BarraTopo'
 import { IconeAvancar, IconeImpressora, IconeVoltar } from '../components/Icones';
 import {
   dataCurta, dataPorExtenso, dataValida, enderecoDaAgenda, hoje, horaTexto, inicioDaSemana,
@@ -56,12 +57,14 @@ export function Semana() {
     <section className="pagina semana">
       {/* ============ Parte da tela (some na impressão) ============ */}
       <div className="semana-tela">
-        <div className="semana-topo">
-          <h1 className="pagina-titulo">Semana</h1>
-          <button type="button" className="botao-imprimir" onClick={() => window.print()} disabled={carregando}>
-            <IconeImpressora /> Imprimir / PDF
-          </button>
-        </div>
+                <BarraTopo
+          titulo="Semana"
+          acoes={
+            <button type="button" className="botao-imprimir" onClick={() => window.print()} disabled={carregando}>
+              <IconeImpressora /> Imprimir
+            </button>
+          }
+        />
 
         <div className="agenda-dia">
           <button type="button" className="botao-icone" onClick={() => irPara(somarDias(inicio, -7))} aria-label="Semana anterior">

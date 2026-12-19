@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento, FormaPagamento, Servico } from '../api/tipos';
-import { Cabecalho } from '../components/Cabecalho';
+import { BarraTopo } from '../components/BarraTopo';
 import { IconeCheck } from '../components/Icones';
 import {
   FORMAS_PAGAMENTO, dataCurta, enderecoDaAgenda, hoje, lerValor, reais, valorParaCampo,
@@ -93,7 +93,7 @@ export function Concluir() {
   if (!agendamento) {
     return (
       <section className="tela-form">
-        <Cabecalho titulo="Concluir atendimento" voltarPara={voltarPara} />
+        <BarraTopo titulo="Concluir atendimento" voltarPara={voltarPara} />
         <p className="mensagem-erro" role="alert">{erro || 'Agendamento não encontrado.'}</p>
       </section>
     );
@@ -102,7 +102,7 @@ export function Concluir() {
   if (agendamento.status === 'CONCLUIDO') {
     return (
       <section className="tela-form">
-        <Cabecalho titulo="Concluir atendimento" voltarPara={voltarPara} />
+        <BarraTopo titulo="Concluir atendimento" voltarPara={voltarPara} />
         <p className="texto-suave">Este atendimento já foi concluído.</p>
       </section>
     );
@@ -110,7 +110,7 @@ export function Concluir() {
 
   return (
     <section className="tela-form">
-      <Cabecalho titulo="Concluir atendimento" voltarPara={voltarPara} />
+      <BarraTopo titulo="Concluir atendimento" voltarPara={voltarPara} />
 
       <div className="cartao-cliente">
         <div>

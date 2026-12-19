@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Financas as DadosFinancas } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
+import { BarraTopo } from '../components/BarraTopo'
 import { IconeAvancar, IconeImpressora, IconeVoltar } from '../components/Icones';
 import {
   dataCurta, dataPorExtenso, dataValida, fimDoMes, hoje, inicioDaSemana, inicioDoMes, nomeDoMes,
@@ -120,12 +121,14 @@ export function Financas() {
         <span>Finanças · {titulo}</span>
       </header>
 
-      <div className="semana-topo financas-controles">
-        <h1 className="pagina-titulo">Finanças</h1>
-        <button type="button" className="botao-imprimir" onClick={() => window.print()} disabled={!dados}>
-          <IconeImpressora /> Imprimir
-        </button>
-      </div>
+      <BarraTopo
+        titulo="Finanças"
+        acoes={
+          <button type="button" className="botao-imprimir" onClick={() => window.print()} disabled={!dados}>
+            <IconeImpressora /> Imprimir
+          </button>
+        }
+      />
 
       {/* Abas de período */}
       <div className="abas financas-controles" role="tablist">

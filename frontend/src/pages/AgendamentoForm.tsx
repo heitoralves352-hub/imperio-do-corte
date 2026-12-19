@@ -3,7 +3,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento, Servico } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
-import { Cabecalho } from '../components/Cabecalho';
+import { BarraTopo } from '../components/BarraTopo';
 import { dataCurta, dataValida, enderecoDaAgenda, hoje, horaTexto, reais } from '../utils/formatos';
 
 // Uma tela para as duas situações:
@@ -134,7 +134,7 @@ export function AgendamentoForm() {
   if (original?.status === 'CONCLUIDO') {
     return (
       <section className="tela-form">
-        <Cabecalho titulo="Atendimento" voltarPara={voltarPara} />
+        <BarraTopo titulo="Atendimento" voltarPara={voltarPara} />
         <p className="texto-suave">Este atendimento já foi concluído e não pode ser alterado.</p>
       </section>
     );
@@ -144,7 +144,7 @@ export function AgendamentoForm() {
   if (editando && !original) {
     return (
       <section className="tela-form">
-        <Cabecalho titulo="Agendamento" voltarPara={voltarPara} />
+        <BarraTopo titulo="Agendamento" voltarPara={voltarPara} />
         <p className="mensagem-erro" role="alert">{erro || 'Agendamento não encontrado.'}</p>
       </section>
     );
@@ -152,7 +152,7 @@ export function AgendamentoForm() {
 
   return (
     <section className="tela-form">
-      <Cabecalho titulo={editando ? 'Editar agendamento' : 'Novo agendamento'} voltarPara={voltarPara} />
+      <BarraTopo titulo={editando ? 'Editar agendamento' : 'Novo agendamento'} voltarPara={voltarPara} />
 
       <form className="form" onSubmit={salvar}>
         <div className="form-linha">

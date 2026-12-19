@@ -4,6 +4,7 @@ import { api } from '../api/cliente';
 import type { Agendamento } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
 import { IconeAvancar, IconeCheck, IconeMais, IconeNota, IconeVoltar } from '../components/Icones';
+import { BarraTopo } from '../components/BarraTopo';
 import {
   dataPorExtenso, dataValida, hoje, horaTexto, horarioJaComecou, nomePagamento, reais, somarDias,
 } from '../utils/formatos';
@@ -59,13 +60,16 @@ export function Agenda() {
 
   return (
     <section className="pagina agenda">
+      <BarraTopo titulo="Agenda" />
+
+      {/* Navegação entre os dias */}
       {/* Navegação entre os dias */}
       <div className="agenda-dia">
         <button type="button" className="botao-icone" onClick={() => irPara(somarDias(data, -1))} aria-label="Dia anterior">
           <IconeVoltar />
         </button>
         <div className="agenda-dia-texto">
-          <h1>{dataPorExtenso(data)}</h1>
+            <h2>{dataPorExtenso(data)}</h2>
           <p>
             {ehHoje ? 'Hoje · ' : ''}
             {carregando ? 'Carregando…' : resumoDoDia(qtdAgendados, qtdConcluidos)}

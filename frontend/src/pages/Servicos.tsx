@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../api/cliente';
 import type { Servico } from '../api/tipos';
 import { lerValor, reais, valorParaCampo } from '../utils/formatos';
+import { BarraTopo } from '../components/BarraTopo'
 
 // Tabela de preços: alterar preço/nome, adicionar e desativar serviços.
 // Serviço nunca é apagado (o histórico das finanças precisa dele): só desativado.
@@ -41,7 +42,7 @@ export function Servicos() {
 
   return (
     <section className="pagina servicos">
-      <h1 className="pagina-titulo">Serviços e preços</h1>
+    <BarraTopo titulo="Serviços e preços" />
       <p className="texto-suave servicos-dica">
         Mudar um preço vale para os próximos atendimentos. Os já concluídos continuam com o valor cobrado.
       </p>
