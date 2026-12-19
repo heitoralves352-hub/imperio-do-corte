@@ -545,3 +545,42 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media print {
   .barra-topo { display: none !important; }
 }
+/* =====================================================================
+   Melhorias 2 e 3 - Calendário, Agenda Dia | Semana e Configurações
+   ===================================================================== */
+
+/* Botão 📅: o campo de data fica invisível por cima do botão */
+.botao-calendario { position: relative; cursor: pointer; }
+.botao-calendario input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer; font-size: 16px; /* 16px: o iPhone não dá zoom ao tocar */
+}
+
+/* Abas com 2 opções (Dia | Semana) */
+.abas.abas-2 { grid-template-columns: 1fr 1fr; }
+
+/* Na impressão da Semana, as abas também somem */
+@media print {
+  .agenda-abas { display: none !important; }
+}
+
+/* ---------- Configurações ---------- */
+.config-cartao {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 18px 16px; border-radius: 16px;
+  border: 1px solid var(--borda-suave); background: var(--superficie);
+}
+.config-cartao h2 { margin: 0; font-size: 17px; }
+.config-cartao .campo input,
+.config-cartao .campo select { background: var(--fundo); }
+.config-dica { margin: -4px 0 0; }
+.config-conta { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.config-conta span { color: var(--texto-suave); font-size: 14px; }
+.config-sair { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.config-sair svg { width: 18px; height: 18px; }
+
+.mensagem-ok { margin: 0; color: var(--sucesso); font-weight: 600; font-size: 14px; }
+
+@media (min-width: 900px) {
+  .configuracoes { max-width: 560px; }
+}

@@ -7,7 +7,7 @@ import { Agenda } from './pages/Agenda';
 import { AgendamentoForm } from './pages/AgendamentoForm';
 import { Concluir } from './pages/Concluir';
 import { Servicos } from './pages/Servicos';
-import { Semana } from './pages/Semana';
+import { Configuracoes } from './pages/Configuracoes';
 import { Financas } from './pages/Financas';
 
 export default function App() {
@@ -26,9 +26,11 @@ export default function App() {
             <Route path="/agendamento/:id/concluir" element={<Concluir />} />
             <Route element={<Layout />}>
               <Route path="/" element={<Agenda />} />
-              <Route path="/semana" element={<Semana />} />
+              {/* A Semana agora fica dentro da Agenda; o endereço antigo continua valendo */}
+              <Route path="/semana" element={<Navigate to="/?visao=semana" replace />} />
               <Route path="/financas" element={<Financas />} />
               <Route path="/servicos" element={<Servicos />} />
+              <Route path="/configuracoes" element={<Configuracoes />} />
             </Route>
           </Route>
 

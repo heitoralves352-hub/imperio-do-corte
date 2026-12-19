@@ -80,3 +80,28 @@ authRouter.get('/eu', autenticar, async (req, res) => {
 
   res.json(montarResposta(rows[0]));
 });
+// PUT /api/auth/senha  { "senhaAtual": "...", "senhaNova": "..." }
+// (tela de Configurações) Pede a senha atual de novo: assim, se alguém pegar
+// o celular com o app aberto, não consegue trocar a senha do barbeiro.
+authRouter.put('/senha', autenticar, async (req, res) => {
+  const { usuarioId } = usuarioLogado(req);
+  const senhaAtual = String(req.body?.senhaAtual ?? '');
+  const senhaNova = String(req.body?.senhaNova ?? '');
+
+  if (senhaNova.length < 8) {
+    throw new ErroHttp(400, 'A nova senha precisa ter pelo menos 8 caracteres.');
+  }
+  if (senhaNova === senhaAtual) {
+    throw new ErroHttp(400, 'A nova senha precisa ser diferente da atual.');
+  }
+
+  const { rows } = await pool.query('SELECT senha_hash FROM usuarios WHERE id = $1 AND ativo', [usuarioId]);
+  const senhaCerta = rows[0] ? await bcrypt.compare(senhaAtual, rows[0].senha_hash) : false;
+  if (!senhaCerta) {
+    throw new ErroHttp(400, 'A senha atual está incorreta.');
+  }
+
+  const novoHash = await bcrypt.hash(senhaNova, 10);
+  await pool.query('UPDATE usuarios SET senha_hash = $2 WHERE id = $1', [usuarioId, novoHash]);
+  res.status(204).end();
+});

@@ -16,6 +16,7 @@ interface AuthValor {
   carregando: boolean; // conferindo o token salvo ao abrir o site
   entrar: (email: string, senha: string) => Promise<void>;
   sair: () => void;
+  atualizarBarbearia: (barbearia: Barbearia) => void; // depois de salvar nas Configurações
 }
 
 const AuthContext = createContext<AuthValor | null>(null);
@@ -44,6 +45,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setCarregando(false));
   }, []);
 
+  // Troca os dados da barbearia na sessão (ex.: novo horário da agenda),
+  // para as telas já usarem os valores novos sem precisar sair e entrar
+  function atualizarBarbearia(barbearia: Barbearia) {
+    setSessao((atual) => (atual ? { ...atual, barbearia } : atual));
+  }
+
   async function entrar(email: string, senha: string) {
     const resposta = await api.post<RespostaLogin>('/auth/login', { email, senha });
     tokenSalvo.salvar(resposta.token);
@@ -51,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ sessao, carregando, entrar, sair }}>
+    <AuthContext.Provider value={{ sessao, carregando, entrar, sair, atualizarBarbearia }}>
       {children}
     </AuthContext.Provider>
   );

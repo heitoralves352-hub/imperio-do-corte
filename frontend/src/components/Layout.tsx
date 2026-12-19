@@ -1,12 +1,12 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import { IconeAgenda, IconeFinancas, IconeSair, IconeSemana, IconeServicos } from './Icones';
+import { IconeAgenda, IconeConfiguracoes, IconeFinancas, IconeSair, IconeServicos } from './Icones';
 
 const MENU = [
   { para: '/', rotulo: 'Agenda', Icone: IconeAgenda },
-  { para: '/semana', rotulo: 'Semana', Icone: IconeSemana },
   { para: '/financas', rotulo: 'Finanças', Icone: IconeFinancas },
   { para: '/servicos', rotulo: 'Serviços', Icone: IconeServicos },
+  { para: '/configuracoes', rotulo: 'Ajustes', Icone: IconeConfiguracoes },
 ];
 
 // Moldura das telas internas: menu embaixo no celular, na lateral no computador

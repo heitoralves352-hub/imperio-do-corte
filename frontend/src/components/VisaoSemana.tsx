@@ -1,25 +1,22 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Agendamento } from '../api/tipos';
 import { useAuth } from '../auth/AuthContext';
-import { BarraTopo } from '../components/BarraTopo'
-import { IconeAvancar, IconeImpressora, IconeVoltar } from '../components/Icones';
+import { IconeAvancar, IconeVoltar } from './Icones';
 import {
-  dataCurta, dataPorExtenso, dataValida, enderecoDaAgenda, hoje, horaTexto, inicioDaSemana,
+  dataCurta, dataPorExtenso, enderecoDaAgenda, hoje, horaTexto, inicioDaSemana,
   periodoDaSemana, somarDias,
 } from '../utils/formatos';
 
-// Tela Semana: de segunda a domingo.
+// Visão "Semana" da Agenda: de segunda a domingo.
 //  - Na tela: uma lista por dia (fica boa no celular).
 //  - Na impressão / PDF: uma grade em folha A4 deitada, dias x horários.
-// A semana fica no endereço (/semana?inicio=2026-12-14), como o dia na Agenda.
-export function Semana() {
+// Recebe qualquer dia da semana em "data"; a semana mostrada é a desse dia.
+export function VisaoSemana({ data, irPara }: { data: string; irPara: (novaData: string) => void }) {
   const { sessao } = useAuth();
-  const [parametros, setParametros] = useSearchParams();
 
-  const inicioNaUrl = parametros.get('inicio');
-  const inicio = inicioDaSemana(dataValida(inicioNaUrl) ? inicioNaUrl : hoje());
+  const inicio = inicioDaSemana(data);
   const fim = somarDias(inicio, 6);
   const ehEstaSemana = inicio === inicioDaSemana(hoje());
 
@@ -43,10 +40,6 @@ export function Semana() {
     };
   }, [inicio, fim]);
 
-  function irPara(novoInicio: string) {
-    setParametros(novoInicio === inicioDaSemana(hoje()) ? {} : { inicio: novoInicio });
-  }
-
   // Agendamentos separados por dia: { "2026-12-14": [...], ... }
   const porDia = new Map<string, Agendamento[]>();
   for (const a of agendamentos) {
@@ -54,20 +47,12 @@ export function Semana() {
   }
 
   return (
-    <section className="pagina semana">
+    <>
       {/* ============ Parte da tela (some na impressão) ============ */}
       <div className="semana-tela">
-                <BarraTopo
-          titulo="Semana"
-          acoes={
-            <button type="button" className="botao-imprimir" onClick={() => window.print()} disabled={carregando}>
-              <IconeImpressora /> Imprimir
-            </button>
-          }
-        />
 
         <div className="agenda-dia">
-          <button type="button" className="botao-icone" onClick={() => irPara(somarDias(inicio, -7))} aria-label="Semana anterior">
+          <button type="button" className="botao-icone" onClick={() => irPara(somarDias(data, -7))} aria-label="Semana anterior">
             <IconeVoltar />
           </button>
           <div className="agenda-dia-texto">
@@ -77,13 +62,13 @@ export function Semana() {
               {carregando ? 'Carregando…' : `${agendamentos.length} atendimento${agendamentos.length === 1 ? '' : 's'}`}
             </p>
           </div>
-          <button type="button" className="botao-icone" onClick={() => irPara(somarDias(inicio, 7))} aria-label="Próxima semana">
+          <button type="button" className="botao-icone" onClick={() => irPara(somarDias(data, 7))} aria-label="Próxima semana">
             <IconeAvancar />
           </button>
         </div>
 
         {!ehEstaSemana && (
-          <button type="button" className="botao-hoje" onClick={() => irPara(inicioDaSemana(hoje()))}>
+          <button type="button" className="botao-hoje" onClick={() => irPara(hoje())}>
             Voltar para esta semana
           </button>
         )}
@@ -129,7 +114,7 @@ export function Semana() {
         horaFim={sessao?.barbearia.horaFim ?? 22}
         agendamentos={agendamentos}
       />
-    </section>
+    </>
   );
 }
 
